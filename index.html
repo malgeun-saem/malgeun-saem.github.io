@@ -294,6 +294,7 @@ h1,h2,h3,.next b{font-weight:700}
 @media(max-width:599px){.pastor .way{grid-template:"face name" auto "bio bio" auto/auto minmax(0,1fr);gap:0 18px}.pastor .face{width:150px}.pastor h2{align-self:center;margin:0;padding:0}.pastor .bio{margin-top:6px}.map{max-width:440px;margin-inline:0}}
 @media(min-width:600px) and (max-width:760px){.pastor .way{grid-template:"face bio" auto "name bio" auto/200px minmax(0,1fr);gap:0 32px}.pastor .face{width:200px}.pastor h2{padding:0}.pastor .bio{align-self:center}
 #way .way{grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:end}#way dl{flex:none}}
+@media(min-width:600px){.pastor .way{grid-template:"face name" auto "face bio" auto/minmax(0,34%) minmax(0,1fr);align-content:center;align-items:end}.pastor .face{width:100%;align-self:center}.pastor h2{margin:0;padding:0 0 clamp(14px,1.6vw,24px)}.pastor .bio{align-self:start;margin:0;border-top:2px solid var(--ink)}}
 /* 톡 누르는 물방울 */
 .tap{position:absolute;z-index:4;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.tap:focus-visible{outline:3px solid #0b6cbf}
 .tap span{position:absolute;right:calc(100% - 8px);top:56%;translate:0 -50%;white-space:nowrap;font:500 var(--t6)/1.4 "Pretendard Variable","Noto Sans KR",sans-serif;color:#2f6f9f;animation:hint 1s 2.2s both;transition:opacity .4s}.tap.done span{opacity:0;animation:none}
@@ -507,7 +508,7 @@ const items=[];
 {const g=s=>document.getElementById(s),d=g("big"),im=d.querySelector("img");g("snaps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.querySelector("img").alt;im.src=b.dataset.big;im.alt=t;d.querySelector("b").textContent=t;d.querySelector("span").textContent=b.dataset.when;d.showModal()});d.addEventListener("click",e=>{if(e.target===d||e.target.closest("button"))d.close()});d.addEventListener("close",()=>im.removeAttribute("src"))}
 const add=(s,fn)=>$$(s).forEach((e,i)=>{e.dataset.m='';e.style.setProperty('--y',fn(i)+'px');items.push({e,i})});
 if(!paint){add('.intro h2,.worship h2,.groups h2',()=>70);add('.lead,.next',()=>40);add('.times li,.ages li',()=>30)}
-add('.news li',()=>30);add('.pastor h2,.word h2,.news h2,#album h2',()=>40);add('#way h2,#way .btns',()=>26);
+add('.news li',()=>30);add('.word h2,.news h2,#album h2',()=>40);add('.pastor h2',()=>12);add('#way h2,#way .btns',()=>26);
 add('.word p,.word .btns,dl>*',()=>28);
 add('.bio li,.word li',()=>22);
 add('.photo,.map',()=>0);add('.vid',i=>40+i*30);add('.snaps button',i=>24+i%3*14);add('.face img',()=>36);
