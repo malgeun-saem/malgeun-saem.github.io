@@ -123,10 +123,10 @@ vec3 sea(vec2 f){
   float s=0.;
   for(int i=0;i<4;i++){
     float r=uQ*2.1-float(i)*.24;
-    if(r>0.){ float x=d-r; s+=cos(x*34.)*exp(-x*x*46.)*exp(-r*.85); }
+    if(r>0.){ float x=d-r; s+=cos(x*34.)*exp(-x*x*46.)*exp(-r*.85)*smoothstep(0.,.3,r); }
   }
   float r2=fract(uT*.11)*2.2, x2=d-r2;
-  s+=.38*cos(x2*30.)*exp(-x2*x2*40.)*exp(-r2*1.3)*smoothstep(0.,.25,r2)*step(.6,uQ);
+  s+=.38*cos(x2*30.)*exp(-x2*x2*40.)*exp(-r2*1.3)*smoothstep(0.,.25,r2)*smoothstep(.55,1.05,uQ);
   vec2 sl=dir*s*.55+.10*vec2(sin(f.y/m*9.+uT*.9),cos(f.x/m*8.-uT*.8));
   for(int i=0;i<6;i++) if(u0[i].z<5.){
     float a=u0[i].z; vec2 e=(f-u0[i].xy)/m; float n=length(e), x=n-.03-a*.15;
