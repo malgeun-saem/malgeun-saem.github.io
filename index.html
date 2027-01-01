@@ -557,7 +557,7 @@ if(paint){
  addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>14)return;ring(e);moved=performance.now();wake()},{passive:true});
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=pin.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,n=performance.now();mouse.px=x;mouse.py=y;if(Math.hypot(x-mouse.x,y-mouse.y)>130&&n-mouse.at>750){mouse.x=x;mouse.y=y;mouse.at=n;ring(e)}wake()},{passive:true});
  document.documentElement.addEventListener('pointerleave',()=>{mouse.px=mouse.py=-1e4});
-}const fit=(c,w,h,m=1)=>{const d=Math.min(2,devicePixelRatio||1,Math.sqrt((lite?5.2e5:10e5)/(w*h)))*q*m,W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}return W/w};
+}const fit=(c,w,h,m=1)=>{const d=Math.min(2,devicePixelRatio||1,Math.sqrt((lite?10e5:22e5)/(w*h)))*q*m,W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}return W/w};
 // 무대 안에서의 위치
 const spot=e=>{let x=0,y=0;const w=e.offsetWidth,h=e.offsetHeight;for(;e&&e!==pin;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return{x:x+w/2,y,h}};
 const measure=()=>{
@@ -654,7 +654,7 @@ const tick=ms=>{
  const c=paint&&s>3.4&&cur+vh<footTop+Math.min(footH*.98,vh*.6);if(c){paintPond=paintPond||Water(pond);if(paintPond&&(lite?draw&&!(odd=(odd+1)%3):a||(odd^=1)))pool(t)}
  const on=c?"visible":"hidden";if(paint&&pond.style.visibility!==on){pond.style.visibility=on;tint.style.visibility=s>3.4?"visible":"hidden"}
  // 느린 기기에서는 선명도를 조금 낮춰 부드러움을 지킵니다.
- if((a||b||c)&&dt>0&&dt<1000){slow+=Math.min(dt,45);if(++frames===16||frames>4&&slow>38*frames){const v=slow/frames,lo=v>38?.2:.5;if(v>19&&q>lo)q=Math.max(lo,q*Math.max(.6,Math.sqrt(16/v)));slow=frames=0}}
+ if((a||b||c)&&dt>0&&dt<1000){slow+=Math.min(dt,45);if(++frames===16||frames>4&&slow>38*frames){const v=slow/frames,lo=v>38?.26:.42;if(v>19&&q>lo)q=Math.max(lo,q*Math.max(.6,Math.sqrt(16/v)));slow=frames=0}}
  if(a||b||c||cur!==scrollY)requestAnimationFrame(tick);else busy=false;
 };
 const wake=()=>{if(!busy){busy=true;prev=performance.now();requestAnimationFrame(tick)}};
