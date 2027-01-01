@@ -5,6 +5,7 @@ window.Water = (canvas, keep) => {
 precision highp float;
 uniform vec2 uR, uC, uO, uY, uN;
 uniform vec3 uD[4];
+uniform vec3 u0[6];
 uniform float uZ, uI, uS, uT, uK, uW, uB, uF, uX, uG, uQ, uL, uP, uH, uM, uU, uE, uV, uJ, uA;
 #define PI 3.14159265
 float hash(float n){ return fract(sin(n*127.1)*43758.5453); }
@@ -127,6 +128,10 @@ vec3 sea(vec2 f){
   float r2=fract(uT*.11)*2.2, x2=d-r2;
   s+=.38*cos(x2*30.)*exp(-x2*x2*40.)*exp(-r2*1.3)*smoothstep(0.,.25,r2)*step(.6,uQ);
   vec2 sl=dir*s*.55+.10*vec2(sin(f.y/m*9.+uT*.9),cos(f.x/m*8.-uT*.8));
+  for(int i=0;i<6;i++) if(u0[i].z<2.6){
+    float a=u0[i].z; vec2 e=(f-u0[i].xy)/m; float n=length(e), x=n-.03-a*.30;
+    sl+=e/max(n,1e-3)*cos(x*50.)*exp(-x*x*170.)*exp(-a*1.5)*smoothstep(0.,.10,a)*.40;
+  }
   vec3 c=mix(vec3(.80,.95,.99),vec3(.54,.83,.97),smoothstep(0.,1.,v.y*.8+(v.x-.3)*.35));
   c=mix(c,vec3(.74,.95,.94),(1.-smoothstep(0.,.75,length(v-vec2(0.,0.))))*.55);
   float th=threads(f/m*3.4+sl*1.3);
@@ -150,6 +155,12 @@ vec4 pool(vec2 f){
   }
   s+=.20*cos(d*26.-uT*2.2)*exp(-d*3.2);
   vec2 sl=dir*s*.6+.05*vec2(sin(w.y*7.+uT*.8),cos(w.x*9.-uT*.7));
+  // 만진 자리마다 퍼지는 물결. u0: x, y, 흐른 시간
+  for(int i=0;i<6;i++) if(u0[i].z<2.6){
+    float a=u0[i].z, zs=1./((uH-u0[i].y)/uH+.13);
+    vec2 e=w-vec2((u0[i].x-uY.x)/uR.y*zs,(zs-z0)*.7); float n=length(e), x=n-.04-a*.34;
+    sl+=e/max(n,1e-3)*cos(x*52.)*exp(-x*x*190.)*exp(-a*1.5)*smoothstep(0.,.10,a)*.42;
+  }
   vec3 c=mix(vec3(.82,.95,.99),vec3(.48,.82,.94),smoothstep(.0,.75,t));
   c=mix(c,vec3(.67,.94,.88),.55*(1.-smoothstep(0.,1.1,length((f-vec2(0.,0.))/uR.y*vec2(.8,1.6)))));
   c=mix(c,vec3(1.),min(threads(w*vec2(3.2,2.4)+sl*1.6)*.17*smoothstep(.05,.5,t),.6));
@@ -214,7 +225,7 @@ void main(){
   o=clamp(o,0.,1.);
   gl_FragColor=vec4(min(o.rgb,vec3(o.a)),o.a);
 }`;
-  const names = ['uR', 'uC', 'uO', 'uS', 'uT', 'uK', 'uW', 'uB', 'uF', 'uX', 'uG', 'uQ', 'uL', 'uY', 'uN', 'uP', 'uH', 'uM', 'uU', 'uE', 'uV', 'uJ', 'uA', 'uZ', 'uI', 'uD'];
+  const names = ['uR', 'uC', 'uO', 'uS', 'uT', 'uK', 'uW', 'uB', 'uF', 'uX', 'uG', 'uQ', 'uL', 'uY', 'uN', 'uP', 'uH', 'uM', 'uU', 'uE', 'uV', 'uJ', 'uA', 'uZ', 'uI', 'uD', 'u0'];
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: !!keep, powerPreference: 'high-performance' });
   if (!gl) return null;
   let loc = null;
@@ -242,7 +253,7 @@ void main(){
   return o => {
     if (!loc) return;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const v = { C: [0, 0], O: o.C || [0, 0], S: 0, T: 0, K: 0, W: 0, B: 0, F: 0, X: 0, G: 0, Q: 0, L: 3, Y: [0, 0], N: [0, 0], P: 0, H: 1, M: 99, U: 0, E: 0, V: 1, J: 0, A: 1.78, Z: 0, I: 0, D: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], ...o, R: [canvas.width, canvas.height] };
+    const v = { C: [0, 0], O: o.C || [0, 0], S: 0, T: 0, K: 0, W: 0, B: 0, F: 0, X: 0, G: 0, Q: 0, L: 3, Y: [0, 0], N: [0, 0], P: 0, H: 1, M: 99, U: 0, E: 0, V: 1, J: 0, A: 1.78, Z: 0, I: 0, D: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 0: [0, 0, 99, 0, 0, 99, 0, 0, 99, 0, 0, 99, 0, 0, 99, 0, 0, 99], ...o, R: [canvas.width, canvas.height] };
     for (const n of names) { const x = v[n[1]]; Array.isArray(x) ? x.length > 2 ? gl.uniform3fv(loc[n], x) : gl.uniform2f(loc[n], x[0], x[1]) : gl.uniform1f(loc[n], x); }
     // 그릴 것이 있는 네모 안만 칠합니다.
     if (o.box) { gl.enable(gl.SCISSOR_TEST); gl.scissor(...o.box); } else gl.disable(gl.SCISSOR_TEST);
