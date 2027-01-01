@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맑은샘교회</title>
+<meta name="theme-color" content="#f8fcfe">
+<meta name="description" content="성남시 분당구 야탑동에 있는 대한예수교장로회 맑은샘교회입니다. 예배 시간, 설교 영상, 오시는 길을 안내합니다."> <link rel="canonical" href="https://malgeun-saem.github.io/"> <link rel="icon" type="image/png" href="icon.png"> <link rel="apple-touch-icon" href="icon-app.png"> <meta property="og:type" content="website"> <meta property="og:locale" content="ko_KR"> <meta property="og:title" content="맑은샘교회"> <meta property="og:description" content="성남시 분당구 야탑동에 있는 대한예수교장로회 맑은샘교회입니다. 예배 시간, 설교 영상, 오시는 길을 안내합니다."> <meta property="og:url" content="https://malgeun-saem.github.io/"> <meta property="og:image" content="https://malgeun-saem.github.io/og.jpg"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f8fcfe,#0a1130);--ink:light-dark(#0f2a52,#f1f6ff);--soft:light-dark(#4a5678,#b6c4ea);--line:light-dark(#cfe4f2,#2c3a6c);--blue:light-dark(#0b6cbf,#8fbcff)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+main{overflow-x:clip}
+header,section,footer{padding-inline:max(5vw,16px)}
+header>*,section>*,footer>*{max-width:1240px;margin-inline:auto}
+section{position:relative;padding-block:clamp(72px,10vw,150px)}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:800}h2{font-size:clamp(29px,4.3vw,48px);line-height:1.3;letter-spacing:-.035em}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.35}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 95%,transparent);padding-block:17px 9px}
+header div{display:flex;flex-wrap:wrap;align-items:center;column-gap:36px}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.name{font-size:21px;font-weight:700;gap:10px}
+.name img{width:35px;height:44px}.name svg{height:22px;width:auto;fill:var(--ink)}.name .mk{height:44px}
+nav{display:flex;flex-wrap:wrap;column-gap:24px}
+nav a{color:var(--ink);font-weight:700}nav a:hover{color:var(--blue)}
+.hero{min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding-block:clamp(28px,5vw,64px)}
+.hero>*{width:100%}
+.hero>.title{max-width:none;margin-inline:max(0px,(100% - 1240px)/2) 0}
+.title .den{font-size:18px;font-weight:700;letter-spacing:.2em;color:var(--soft)}
+#art{display:block;width:min(100%,44vw,580px);margin:16px 0 30px;overflow:visible}
+.verse{font-size:clamp(17px,1.7vw,21px);line-height:1.65}.verse small{display:block;margin-top:6px;font-size:16px;color:var(--soft)}
+.end{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+h1{font-size:clamp(20px,2vw,24px);line-height:1.45;letter-spacing:-.02em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* 버튼: 물방울처럼 둥글고 맑은 유리 */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:28px;font-weight:700;text-decoration:none;color:light-dark(#0a2a5e,#f1f6ff);background:linear-gradient(light-dark(#fffffff2,#ffffff2e),light-dark(#ffffffa8,#ffffff12));box-shadow:inset 0 0 0 1px light-dark(#ffffffe6,#ffffff40),inset 0 -8px 14px -8px light-dark(#5fc4e680,#5fc4e660),0 0 0 1px light-dark(#0a6c8a24,#0000),0 10px 22px -12px #0a4f7a73;transition:translate .35s,box-shadow .35s}
+.btn.on{color:#fff;background:linear-gradient(170deg,#0a5ea6,#0a6a9e 55%,#0b76a0);box-shadow:inset 0 1px 1px #ffffff80,inset 0 -9px 16px -8px #8fe0f599,0 12px 24px -12px #06466fb3}
+.btn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s}
+@media(hover:hover){.btn:hover{translate:0 -2px;box-shadow:inset 0 0 0 1px #ffffffe6,inset 0 -10px 18px -8px #5fc4e6b3,0 16px 28px -12px #0a4f7a8c}.btn.on:hover{box-shadow:inset 0 1px 1px #ffffff99,inset 0 -12px 20px -8px #8fe0f5cc,0 18px 30px -12px #06466fcc}.btn:hover svg{translate:0 2px}}
+.btn:active{translate:0 1px}.gl .hero .btn:not(.on){color:#0a2a5e;background:linear-gradient(#fffffff2,#ffffffa8)}
+.vision{background:linear-gradient(200deg,#8ad6f7,#b5e7f8 60%,#cdf3f3);color:#0a2a5e;text-align:center;padding-block:clamp(96px,16vw,200px)}
+.vision .year{font-size:22px;margin-bottom:16px}
+.vision h2{font-size:clamp(34px,6.6vw,84px)}
+.vision h2+p{margin-top:22px;font-size:clamp(20px,2.2vw,26px)}
+.vision small{display:block;font-size:16px;margin-top:8px}
+.lead{max-width:34em;margin-top:24px;color:var(--soft);font-size:20px}
+.way{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:end}
+.intro .way{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(28px,6vw,88px)}.intro .lead{margin:0 0 .4em}
+.pastor{padding-top:0}
+.pastor h2{font-size:clamp(34px,4vw,48px);line-height:1.2}.pastor h2 span{display:block;font-size:19px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.pastor .way{grid-template:"face bio" auto "name bio" auto/minmax(0,clamp(230px,27vw,330px)) minmax(0,1fr);gap:0 clamp(28px,6vw,88px);align-items:end}
+.pastor h2{grid-area:name;position:relative;z-index:1;margin-top:clamp(-26px,-2vw,-14px)}
+.pastor .bio{align-self:stretch;display:grid;grid-auto-rows:1fr;border-top:2px solid var(--ink)}.pastor .bio li{display:flex;align-items:center;font-size:clamp(17px,1.75vw,22px);line-height:1.5}.bio{grid-area:bio}
+.face{grid-area:face;position:relative;align-self:end}
+.face::before{content:'';position:absolute;inset:-6% -8% -4%;background:radial-gradient(closest-side,light-dark(#ffffffd9,#2a7f8c80),light-dark(#ffffff70,#1c6a5e40) 55%,#0000)}
+.face img{position:relative;display:block;width:100%;clip-path:inset(0 0 3% 0);height:auto;-webkit-mask:linear-gradient(#000 66%,#0000 95%),linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 66%,#0000 95%) no-repeat intersect,linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
+.bio li,.word li{padding-block:14px;border-bottom:1px solid var(--line)}
+.next{margin-block:28px 36px}
+.next span{display:block;color:var(--soft)}
+.next b{display:block;font-weight:800;font-size:clamp(25px,4.4vw,52px);line-height:1.25;letter-spacing:-.02em;color:var(--blue)}
+#worship{padding-top:0}
+.times{border-top:2px solid var(--ink)}
+.times li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr);gap:4px 20px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--line);font-size:21px}
+.times strong{font-weight:400}
+.times span{color:var(--soft);font-size:18px}
+.word{padding-top:0}
+.word .way{align-items:start}
+.word p{margin-top:14px;color:var(--soft)}
+.word ol{font-size:21px;border-top:2px solid var(--ink)}.word .btns{margin-top:26px}
+.ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.ages h3{font-size:clamp(26px,2.8vw,36px)}
+.flow{position:relative}
+.river{display:block;pointer-events:none;opacity:.5}.river img{position:absolute;max-width:none;left:-2.78%;top:-13.89%;width:105.56%;height:127.78%}.tall img{left:-43.48%;top:-9.52%;width:186.96%;height:119.05%}
+.wide{position:relative;width:100vw;max-width:none;margin:12px calc(50% - 50vw) 0;height:clamp(180px,20vw,300px)}
+.tall{display:none}
+
+.ages p{margin-top:6px;font-size:17px;color:var(--soft)}
+#groups{padding-top:0}
+.photo{margin-top:clamp(48px,6vw,88px)}
+.show{display:flex;aspect-ratio:16/10;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;overscroll-behavior-x:contain}
+.show::-webkit-scrollbar{display:none}
+.show img{display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.photo figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-size:17px;color:var(--soft)}
+.frame{position:relative}.turn{position:absolute;right:clamp(12px,1.6vw,22px);bottom:clamp(12px,1.6vw,22px);display:flex;gap:8px}.turn[hidden]{display:none}.mo .turn{opacity:var(--p)}
+.turn button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;color:#0f2a52;background:#ffffffe0;box-shadow:0 6px 16px -8px #0f2a5280;cursor:pointer;transition:background .25s}
+.turn button:hover{background:#fff}.turn button:active{translate:0 1px}
+.turn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#way{padding-top:0}#way .way{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,34vw,420px));gap:36px clamp(28px,6vw,88px)}#way .way>div{display:flex;flex-direction:column}#way dt,#way dd{align-content:center}#way dl{flex:1;font-size:clamp(17px,1.5vw,19px)}#way .btns{margin:28px 0 36px}
+/* 약도 */
+.map{margin:0;width:100%}
+.map svg{display:block;width:100%;height:auto;border-radius:22px;background:light-dark(#f3fafd,#101b40);box-shadow:inset 0 0 0 1px var(--line)}
+.map text{font-weight:700;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:light-dark(#f3fafd,#101b40);stroke-width:5px;stroke-linejoin:round}
+.map .s{font-size:15px;font-weight:400;fill:var(--soft)}
+.map .flat{display:none}
+.map .road{fill:none;stroke:light-dark(#dbe9ee,#26345f);stroke-linecap:round;stroke-linejoin:round}
+.map .area{fill:light-dark(#e2f5ea,#17305a)}
+.map .creek{fill:none;stroke:light-dark(#8edff0,#2b7fa6);stroke-width:11;stroke-linecap:round}
+.map .go{fill:none;stroke:light-dark(#0b7fae,#6fe0e4);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.map .dot{fill:light-dark(#fff,#0a1130);stroke:light-dark(#0b7fae,#6fe0e4);stroke-width:4}
+.map .badge{fill:light-dark(#0b6a98,#6fe0e4);stroke:none}.map .min{fill:light-dark(#fff,#0a1130);stroke:none;font-size:19px}
+dl{display:grid;grid-template-columns:5em minmax(0,1fr);border-top:2px solid var(--ink)}
+dt,dd{padding-block:16px;border-bottom:1px solid var(--line)}dt{font-weight:700}
+footer{position:relative;background:linear-gradient(200deg,#8ad6f7,#b5e7f8 60%,#cdf3f3);color:#0a2a5e;min-height:min(78svh,720px);display:flex;align-items:flex-end;padding-block:40px;overflow:clip}
+#sea{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+footer>div{position:relative;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.sign{display:flex;align-items:flex-start;gap:9px}
+.sign svg{flex:none;height:clamp(41px,4.3vw,54px);width:auto}.sign .lt{height:clamp(36px,3.8vw,48px);fill:#0a2a5e}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.tide,#water,#bloom{display:none}
+@media(min-width:761px){.title .den{position:relative;top:16px}.intro h2{position:relative;top:15px}.intro .lead{position:relative;top:12px}
+.pastor .face{width:123%;margin-bottom:-22.8%;left:-3px;top:5px;align-self:start}.pastor h2{left:-21px;top:13px}.pastor .bio{position:relative;z-index:1;border-top:0;margin-left:clamp(16px,7vw - 38px,56px)}.pastor .bio li:last-child{border-bottom:0}}
+@media(max-width:1000px){.intro .way{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){header{position:static}html{scroll-padding-top:0}nav{column-gap:12px}nav a{font-size:15px}
+.pastor .way{grid-template:"face" auto "name" auto "bio" auto/minmax(0,1fr);gap:0}.pastor h2{font-size:clamp(32px,9.6vw,44px);padding-bottom:22px}.pastor h2 span{font-size:18px}.pastor .bio li{padding-block:16px}.face{width:min(78%,330px);margin-left:-8px}.btn{padding:0 20px;gap:8px}.hero{min-height:0}#art{width:100%;margin:10px 0 18px}.title .den{font-size:16px}
+.way,.intro .way,#way .way{grid-template-columns:minmax(0,1fr)}.show{aspect-ratio:3/2}.photo figcaption{margin-top:10px}.turn{right:3px;bottom:3px;gap:0}.turn button,.turn button:hover{width:42px;height:44px;background:none;box-shadow:none}.turn svg{box-sizing:border-box;width:32px;height:32px;padding:8px;border-radius:50%;background:#ffffffe0}.map .long{display:none}.map .flat{display:block;border-radius:16px}
+.wide{display:none}.tall{display:block;position:absolute;left:0;top:0;width:92px;height:100%;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.ages{grid-template-columns:minmax(0,1fr);gap:0;margin-top:28px;padding-left:116px}.ages li{min-height:132px;align-content:center}
+.times li{grid-template-columns:minmax(0,1fr) auto;font-size:19px}.times span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* gl: 3D 물방울을 그릴 수 있는 기기, mo: 움직임을 켠 기기 */
+.gl .stage{position:relative;height:350vh}
+.gl .pin{position:sticky;top:70px;height:calc(100svh - 70px);overflow:clip}
+.gl .pin>section{position:absolute;inset:0;min-height:0}
+.gl #water{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+.gl .hero{padding-top:clamp(28px,11vh,110px)}
+.gl .end{position:relative;z-index:2}.gl .end h1{color:#0a2a5e}
+.gl .vision{z-index:3;background:none;display:flex;flex-direction:column;justify-content:center;padding-block:0;visibility:hidden;text-shadow:0 0 22px #ffffffb0}
+.gl #about{position:absolute;bottom:100svh}
+.gl .tide{display:block;position:absolute;z-index:2;left:-10%;bottom:-1px;width:120%;height:62vh;translate:0 100%}
+.mo [data-m]{--p:0;opacity:var(--p);translate:0 calc((1 - var(--p))*var(--y,60px))}
+.mo .photo{opacity:1;translate:0}
+.mo .show{clip-path:inset(calc((1 - var(--p))*5%) calc((1 - var(--p))*7%) round 12px);opacity:var(--p)}
+.mo .photo figcaption{opacity:var(--p)}
+.mo main{position:relative}
+.mo .map{opacity:min(1,var(--p)*3)}.mo .map .go{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p))}
+.mo #way{padding-bottom:clamp(150px,15vw,220px)}
+.mo footer{margin-top:-70px;-webkit-mask:linear-gradient(#0000,#000 180px);mask:linear-gradient(#0000,#000 180px)}
+.mo #bloom{display:block;position:absolute;left:0;width:100%;overflow:clip;pointer-events:none}.mo #bloom::after{content:"";position:absolute;inset:0 0 auto;height:320px;background:linear-gradient(var(--bg),#0000)}
+/* 화면을 내리면 배경에 연하게 번지는 물빛 */
+#bloom i{position:absolute;aspect-ratio:1;translate:-50% -50%;opacity:0;will-change:transform,opacity;background:radial-gradient(43% 38% at 44% 46%,light-dark(#a8dff6,#1d6f86),#0000),radial-gradient(40% 43% at 58% 55%,light-dark(#c0edec,#1c6a5e),#0000)}
+#bloom i:nth-child(even){background:radial-gradient(42% 43% at 56% 44%,light-dark(#bbeaef,#1c6a5e),#0000),radial-gradient(41% 36% at 42% 58%,light-dark(#b0def7,#1d6284),#0000)}
+.mo .pastor,.mo .word,.mo #worship,.mo #groups,.mo #way{padding-top:clamp(44px,6vw,80px)}
+.mo #way{padding-bottom:clamp(250px,26vw,350px)}
+.mo footer{margin-top:-70px;-webkit-mask:linear-gradient(#0000,#000 110px);mask:linear-gradient(#0000,#000 110px)}
+@media(max-width:760px){.gl .pin{top:0;height:100svh}.gl .hero{padding:28px 16px 124px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){body{font-size:15px}h2{font-size:24px}h3{font-size:18px}h1{font-size:17px}
+nav a{font-size:14px}.name svg{height:18px}.name .mk{height:36px}
+.title .den{font-size:13px}#art{width:min(78%,300px);margin:8px 0 14px}.verse{font-size:15px}.verse small{font-size:13px}
+.btn{min-height:46px;padding:0 17px;font-size:14px}.btn svg{width:15px;height:15px}
+.vision h2{font-size:30px}.vision>p:first-child:first-child{font-size:15px}.vision h2+p{font-size:17px;margin-top:14px}.vision small{font-size:13px}
+.lead{font-size:15px;margin-top:0}.pastor h2{font-size:28px;padding-bottom:16px}.pastor h2 span{font-size:14px}.face{width:min(62%,250px)}
+.pastor .bio li{font-size:15px;padding-block:12px}.word li{padding-block:11px}
+.next{margin-block:18px 24px}.next b{font-size:20px}.times li{font-size:15px;padding-block:13px}.times span{font-size:13px}
+.word p{margin-top:8px}.word .btns{margin-top:18px}.word ol{font-size:15px}.ages{padding-left:100px}.ages h3{font-size:19px}.ages p{font-size:14px;margin-top:3px}.ages li{min-height:100px}
+.photo figcaption{font-size:14px}#way dl{font-size:15px}dt,dd{padding-block:12px}#way .btns{margin:18px 0 24px}}
+.pastor,.mo .pastor{padding-top:0}
+@media(min-width:761px){.pastor h2{left:0}.pastor .face{left:0}}
+header .yt{margin-left:auto;gap:8px;min-height:44px;padding:0 18px 0 15px;border-radius:22px;font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;background:light-dark(#fff,#ffffff1f);box-shadow:inset 0 0 0 1px var(--line),0 4px 14px #1787c91f;transition:box-shadow .2s,translate .2s}.yt svg{width:24px;height:17px}.yt:hover{translate:0 -1px;box-shadow:inset 0 0 0 1px var(--line),0 7px 20px #1787c938}
+@media(min-width:761px){.pastor .way{grid-template:"face bio" auto "name bio" auto/minmax(0,34%) minmax(0,1fr);gap:0 clamp(28px,5.5vw,80px)}.pastor .bio{align-self:center;margin-left:0}.pastor .bio li{font-size:clamp(16px,1.85vw,25px);padding-block:clamp(14px,1.75vw,24px)}.pastor .face{width:100%;margin-bottom:0;top:0}.pastor h2{top:0;margin-top:clamp(-84px,-5.8vw,-56px)}}
+@media(max-width:760px){header nav{order:2;width:100%}header .yt{font-size:14px;min-height:40px;padding:0 14px 0 11px;gap:7px}header .yt svg{width:21px;height:15px}}
+.emo{display:block;overflow:visible;stroke:none;-webkit-mask:linear-gradient(#000 91%,#0000);mask:linear-gradient(#000 91%,#0000);stroke-linecap:round;stroke-linejoin:round;width:clamp(150px,18vw,240px);max-width:100%;height:auto;margin:0 0 16px -6px}
+@media(min-width:761px){.ages{position:relative;margin-top:calc(-1*clamp(100px,12vw,180px))}}
+@media(max-width:760px){.ages{padding-left:148px}.ages li{position:relative;min-height:104px}.emo{position:absolute;left:-152px;top:50%;margin:0;translate:0 -50%;width:134px;max-width:none}}
+@media(prefers-reduced-motion:no-preference){.p{animation:nod 3.4s ease-in-out infinite alternate}.emo>g:nth-child(2) .p{animation-delay:-1.1s}.emo>g:nth-child(3) .p{animation-delay:-1.9s}.wave{animation:hi 1.5s ease-in-out infinite alternate;transform-origin:112px 146px}.note{animation:note 1.6s ease-in-out infinite alternate}}
+@keyframes nod{from{transform:translateY(5px)}to{transform:none}}@keyframes hi{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}@keyframes note{to{transform:translateY(-8px)}}
+@media(min-width:761px){.wide{margin-top:clamp(-72px,-4.2vw,-36px)}.emo{margin-left:-18px}}
+@media(max-width:760px){.ages{margin-top:4px}.duo{left:-136px}}
+.tel{text-decoration:none}.lead{text-wrap:pretty}
+.up{gap:8px;padding:0 18px;border-radius:22px;font-size:15px;font-weight:700;text-decoration:none;background:#ffffffb3}.up:hover{background:#fff}.up svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.word ol{counter-reset:n}.word li{counter-increment:n;display:grid;grid-template-columns:1.9em minmax(0,1fr)}.word li::before{content:counter(n);font-weight:700;color:var(--blue)}
+footer{min-height:min(64svh,600px)}.mo #way{padding-bottom:clamp(170px,20vw,280px)}
+@media(min-width:761px){.times li{grid-template-columns:minmax(0,12em) minmax(0,1fr) auto}.times strong{grid-area:1/3}.times span{grid-area:1/2}}
+@media(max-width:760px){footer{min-height:min(50svh,430px);padding-block:28px}.up{min-height:40px;padding:0 14px;font-size:14px}}
+#worship .way{align-items:start}.next em{display:inline-block;font-style:normal}
+@media(min-width:761px){.next{margin-block:22px 0}.next b{font-size:clamp(24px,2.9vw,40px);margin-top:4px}.times li{grid-template-columns:minmax(0,1fr) auto}.times strong{grid-area:1/2}.times span{grid-area:2/1/auto/-1}}
+@media(max-width:760px){#worship .way{gap:0}}
+.rest .emo *{animation-play-state:paused}
+@media(min-width:761px) and (max-width:900px){header div{column-gap:16px}header nav{column-gap:11px}header nav a{font-size:14px}header .yt{font-size:13.5px;padding:0 12px 0 10px;gap:6px}header .yt svg{width:20px;height:14px}}
+@media(max-width:350px){header div{column-gap:8px}header .yt{font-size:13px;padding:0 11px 0 9px}}
+/* 한 무대: 물방울 하나가 장면을 이어 갑니다 */
+.next em{display:inline-block}.week{display:grid;gap:28px}.dial svg{display:none}.gallery{padding-top:0}
+.gl .stage{height:1000vh}.gl .pin{top:0;height:100svh}.jump{position:absolute;left:0;top:calc((100% - 100svh)*var(--s))}
+.gl .scene{z-index:2;visibility:hidden}.gl .pin>.vision>*,.gl .pin>.scene>*{margin-inline:auto;width:100%}
+.gl .intro{display:grid;place-items:center;text-align:center;padding-block:0;color:#0a2a5e}.gl .intro .way{display:block}.gl .intro h2{top:0;font-size:clamp(25px,4.5vw,62px);line-height:1.32}
+.gl .intro .lead{top:0;margin:clamp(16px,2vw,28px) auto 0;max-width:33em;font-size:clamp(15px,1.45vw,20px);color:#0a2a5e;text-wrap:balance}
+.gl .groups,.gl .worship{padding-block:clamp(84px,13svh,124px) 24px}
+.gl .groups{display:flex;flex-direction:column}.gl .groups h2,.gl .worship h2{width:100%}
+.gl .ages{--r:min(10.2vw,17svh,142px);flex:1;width:100%;align-content:center;margin-top:0;padding:0 0 3svh;gap:20px;text-align:center}
+.gl .ages li{min-height:0;position:static}.gl .emo{position:static;translate:none;width:calc(var(--r)*1.62);max-width:none;margin:calc(var(--r)*.6) auto calc(var(--r)*.55 + 26px)}
+.gl .ages h3{font-size:clamp(18px,2vw,28px)}
+.gl .worship{display:flex;flex-direction:column}.gl .week{flex:1;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.dial{position:relative}.gl .dial{width:min(82%,46svh);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+.gl .next{margin:0;text-align:center;line-height:1.4}.gl .next span{font-size:clamp(14px,1.2vw,17px);color:#23507c}.gl .next b{margin-top:4px;color:#0a2a5e;line-height:1.28;font-size:clamp(24px,2.5vw,36px)}.gl .next em{display:block}
+.times,.gl .times{border-top:0}.times li,.gl .times li{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:20px}.times b{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}.times b svg{width:13px;height:17px;fill:#1787c9}.times b small{font-size:.76em;font-weight:400;color:var(--soft)}.times strong{grid-area:auto;font-weight:700;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto 5.6em;gap:14px;text-align:right}.times i{font-style:normal;font-weight:400;color:var(--soft)}.times .now b,.times .now strong,.times .now i{color:#0b6cbf}
+@media(min-width:761px){.gl .stage{margin-top:-70px}.jump{margin-top:90px}.gl .hero{padding-top:calc(70px + clamp(28px,10vh,100px))}header{transition:background .3s}.in header{background:none}}
+.mo #way{padding-bottom:clamp(130px,14vw,200px)}.mo .pastor{padding-top:clamp(90px,11vw,170px)}
+@media(max-width:760px){.gl .ages{--r:min(20.5vw,11.6svh);grid-template-columns:1fr 1fr;gap:18px 8px;padding-bottom:3svh}.gl .emo{margin-bottom:calc(var(--r)*.55 + 16px)}.gl .ages p{font-size:13px}
+.gl .groups,.gl .worship{padding-block:clamp(36px,7svh,64px) 16px}.gl .week{grid-template-columns:minmax(0,1fr);gap:10px;align-content:center}.gl .dial{width:min(78vw,38svh)}.gl .times li{padding-block:clamp(7px,1.3svh,12px)}.mo .pastor{padding-top:72px}}
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.gl .ages{--r:min(17vw,11.5svh);grid-template-columns:1fr 1fr;gap:44px 20px}.gl .week{grid-template-columns:minmax(0,1fr);align-content:center}.gl .dial{width:min(54vw,33svh)}.gl .times li{padding-block:12px}}
+@media(min-width:761px) and (max-height:680px){.gl .times li{padding-block:10px;font-size:18px}.gl .times span{font-size:15px}}
+@media(min-width:761px) and (max-height:480px){.gl .groups,.gl .worship{padding-top:64px}.gl .groups h2,.gl .worship h2{font-size:22px}.gl .times li{padding-block:3px;font-size:14px}.gl .times span{font-size:12px}.gl .ages{--r:15svh}.gl .ages h3{font-size:16px}.gl .ages p{font-size:13px;margin:0}}
+/* 설교 영상 */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:clamp(36px,4.5vw,64px)}.vid a,.vid iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;overflow:hidden;background:#cfe9f6;box-shadow:0 14px 34px #0b4f8a24}.vid img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .5s}.vid a:hover img{scale:1.03}
+.vid i{position:absolute;inset:0;margin:auto;width:clamp(58px,6.4vw,84px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fffffff0;box-shadow:0 6px 22px #0a2a5e40;transition:scale .25s}.vid a:hover i{scale:1.08}.vid i svg{width:46%;fill:#0b6cbf}
+.vid p{margin:14px 0 0;font-size:16px;color:#3d5078}.vid p b{display:block;font-size:19px;color:var(--ink)}
+@media(max-width:760px){.vids{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px}.vid p{margin-top:10px;font-size:14px}.vid p b{font-size:17px}}
+@media(max-width:760px){.mo .show{clip-path:none}}
+/* 맨 아래 안내 */
+footer{padding-top:clamp(270px,26vw,330px)}footer>.ft{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(210px,1fr) auto auto;gap:36px clamp(32px,5vw,76px);align-items:start}
+.ft p,.ft ul,.ft h3{margin:0;padding:0;list-style:none}.ft h3{font-size:17px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.ft .wel{margin:18px 0 12px;font-size:18px;font-weight:700}.ft address{font-style:normal;font-size:15px;line-height:1.75;color:#24467a}.ft .call{font-size:inherit;font-weight:500;color:#0a2a5e;text-decoration:none}
+.ft li{font-size:16px;line-height:1.5;color:#24467a}.ft li a{min-height:38px;color:inherit;text-decoration:none}.ft li a:hover,.ft .call:hover{text-decoration:underline;text-underline-offset:4px}
+.hrs li{display:flex;justify-content:space-between;gap:16px;min-height:38px;align-items:center}.hrs li b{white-space:nowrap;font-weight:700;color:#0a2a5e}
+.ft .end{grid-column:1/-1;display:flex;flex-direction:row;justify-content:space-between;align-items:center;border-top:1px solid #0a2a5e26;padding-top:16px}.ft small{font-size:14px;color:#24467a}
+@media(max-width:1000px){.ft .hrs{display:none}footer>.ft{grid-template-columns:minmax(0,1fr) auto auto}}
+@media(max-width:760px){footer{min-height:0;padding-block:190px 18px}footer>.ft{display:block}.ft .tour,.ft .wel,.ft .go h3{display:none}.sign svg{height:36px}.sign .lt{height:32px}
+.ft address{margin-top:12px;font-size:13px;line-height:1.65}.ft .call{min-height:32px}.ft .go ul{display:flex;gap:18px}.ft .go li a{font-size:14px;font-weight:700;color:#0a2a5e;min-height:40px}.ft .end{margin-top:6px;padding-top:8px}.ft small{font-size:12.5px}}
+/* 고인 물: 물방울이 모인 뒤에도 화면 아래에 맑은 물이 남아 조금씩 차오릅니다 */
+#tint,#pond{position:fixed;left:0;width:100%;pointer-events:none;z-index:-1;opacity:0;visibility:hidden}
+#tint{top:0;height:100lvh;background:linear-gradient(#f1f9fe,#dff2fb)}#pond{bottom:0;height:52lvh}.gl .ages li,.gl .pin>.scene .way>*,.gl .vision>*{will-change:opacity,translate}
+@media(min-width:761px){.gl header{background:linear-gradient(#eef8fe 60%,#eef8fe00)}.gl.in header{background:none}}
+/* 휴대폰: 전체를 한 단계 작고 여유 있게 */
+@media(max-width:760px){header,section,footer,.gl .hero,.gl .pin>section{padding-inline:24px}
+header{padding-block:12px 4px}header>div>a:first-child svg{scale:.88;transform-origin:left center}header nav a{font-size:14px;min-height:36px}header .yt{font-size:12.5px;min-height:34px;padding:0 12px 0 10px}header .yt svg{width:18px;height:13px}
+.title .den{font-size:11.5px}#art{width:min(64%,236px);margin:6px 0 12px}.verse{font-size:13.5px}.verse small{font-size:12px}h1{font-size:16.5px}
+.btn{min-height:42px;padding:0 15px;font-size:13px}
+.gl .vision h2{font-size:26px}.vision>p:first-child:first-child{font-size:13px}.vision h2+p{font-size:15px;margin-top:10px}.vision small{font-size:12px}
+.gl .intro h2{font-size:21px}.gl .intro .lead{font-size:13.5px;margin-top:14px}
+.gl .groups h2,.gl .worship h2,.word h2,#album h2,#way h2{font-size:20px}
+.gl .ages{--r:min(16.5vw,10svh);gap:26px 8px;align-content:start;margin-top:4.5svh}.gl .ages h3{font-size:15.5px}.gl .ages p{font-size:12px}
+.gl .dial{width:min(45vw,23svh)}.gl .next span{font-size:12px}.gl .next b{font-size:20px;margin-top:1px}.times strong{gap:8px}.times b svg{width:10px;height:13px}
+.gl .times li{font-size:14.5px;padding-block:clamp(8px,1.6svh,14px)}.gl .week{gap:26px;align-content:start;margin-top:4svh}
+.face{width:min(46%,170px)}.pastor h2{font-size:22px;padding-bottom:12px}.pastor h2 span{font-size:12.5px}.pastor .bio li{font-size:13.5px;padding-block:10px}
+.word p{font-size:13px}.word ol{font-size:13.5px}.word li{padding-block:9px}.vid a,.vid iframe{border-radius:12px}.vid p{font-size:12.5px}.vid p b{font-size:15px}.vid i{width:50px}
+.photo figcaption{font-size:12.5px}#way dl{font-size:13.5px}dt,dd{padding-block:10px}.map{max-width:300px;margin-inline:auto}
+.up{min-height:36px;font-size:12.5px;padding:0 12px}}
+@media(max-width:360px){header nav{column-gap:9px}header nav a{font-size:13px}}
+.photo figcaption{display:block;line-height:1.5}#cap{display:block;color:var(--ink);font-weight:700}#when{font-size:.88em}@media(min-width:761px){.vision h2 br{display:none}}.vision .wish{margin:clamp(40px,7svh,76px) 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.65;font-weight:500}@media(max-width:760px){.vision .wish{margin-top:clamp(32px,6svh,52px);font-size:14px}}#album{padding-top:clamp(20px,3vw,44px)}#album h2{margin-top:0}#album .photo{margin-top:clamp(18px,2.4vw,32px)}
+</style>
+</head>
+<body>
+<!-- 교회 로고 글씨 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="l0" fill-rule="evenodd" d="M408 72.9L407.2 74L407.2 151L408 151.6L432 151.6L433 151.3L433.2 131L433.2 125L434 124.1L454.1 124L454.5 123L454.5 103L454.1 102L434 101.8L433.2 101L433.2 74L432.3 73ZM296 74.7L295 75.1L294.7 76L294.8 126L295.7 133L296.6 136L298.5 140L302 144L305 146.1L308 147.4L311 148.3L317 149.3L334 149.7L386 149.7L387 149.6L387.4 149L387.4 76L387 74.9ZM320.7 98L321 97.3L322 97L361 97.2L361.4 98L361.4 127L361 127.5L360 127.6L332 127.6L327 127.3L324 126.2L322.7 125L321.6 123L321 119ZM299 157.6L298.6 158L298.6 176L299 176.4L337 176.6L337.7 177L338 178L338 182L337.6 183L337 183.3L299 183.5L298.6 184L298.7 197L299.8 208L301.6 214L305 219.5L308 222.4L311 224.3L316 226.3L321 227.3L332 228L367 228L367.6 227L367.6 213L367.5 209L367 208.6L328 208.5L327 208.2L325.5 207L324.6 204L325 202.3L326 202.1L363.3 202L363.9 201L363.9 158L363 157.4ZM370 157.4L369.5 158L369.5 179L370 179.5L399 179.7L403 180.6L405.5 183L406.4 185L407.2 191L407.2 227L407.9 228L432.1 228L433.2 227L433 186L432.4 178L431.3 173L429.2 168L427 165.1L424 162.5L421 160.8L415 158.8L409 157.8L399 157.4Z"/>
+<path id="l1" fill-rule="evenodd" d="M508 75L501 75.7L496 76.7L489 79.6L486 81.6L482.6 85L479.6 90L477.7 96L477.1 101L476.9 106L477.6 114L478.7 118L480.6 122L482.6 125L486 128.4L491 131.5L496 133.4L501 134.4L509 135.2L580 135.2L588 134.4L593 133.3L600 130.3L603 128.3L606.3 125L609.3 120L610.4 117L611.4 112L611.8 105L611.3 97L609.2 90L606.2 85L604 82.7L600 79.7L593 76.8L588 75.7L580 74.9ZM506.8 98L510 97.2L514 97L576 97L581 97.6L583.6 99L585.2 101L585.8 105L585.2 109L583.7 111L581 112.5L576 113.1L513 113.1L508 112.5L505 111L504 109.7L502.9 106L503.6 101L505.2 99ZM468 142L467.4 143L467.4 163L468 164.3L621 164L621.3 163L621.3 143L621 142.4L620 142ZM479 171.7L478.7 172L478.8 197L479.7 205L480.6 209L482.6 214L485 217.6L489 221.5L494 224.4L499 226.1L505 227.3L517 228L611 228L611.8 227L611.8 207L611 205.8L520 205.8L512 205.2L508 203.2L506.9 202L505.5 199L504.7 192L504.7 172L504 171.5Z"/>
+<path id="l2" fill-rule="evenodd" d="M731 72.9L730.5 74L730.5 78L730.5 160L731 161L755.1 161L755.8 160L755.8 129L756.3 128L757 127.7L760 127.7L766 127.7L766.9 129L767 160.2L768 161L791 161L792 160.9L792.4 160L792.4 74L792 73L767.8 73L766.9 74L766.9 105L766 105.6L757 105.6L755.8 105L755.8 74L755.2 73ZM671 74.7L670.1 76L670.1 122L669.2 129L667 132.7L664 134.5L660 135.1L644 135.2L643 135.9L643 156.2L643.2 157L644 157.4L660 157.3L668 156.4L672 155.4L675 154.1L679 151.3L681.4 148L683 144.7L684.5 148L687 151.2L691 154L694 155.4L698 156.4L705 157.3L722 157.4L722.7 157L723 156L723 136L722 135.2L706 135.1L702 134.5L699.3 133L697.7 131L696.5 128L695.9 123L695.8 76L695.4 75ZM651 167.7L650.5 169L650.5 196L651.8 207L653.8 213L657.8 219L662 222.4L666 224.5L671 226.2L676 227.2L688 228L791.4 228L792 227.9L792.4 227L792.4 169L792 167.8ZM676.9 190L766 190L766.4 191L766.4 205L766 205.7L765 205.8L688 205.8L682 205.4L680 204.5L677.7 202L676.6 197L676.5 191Z"/>
+<path id="l3" fill-rule="evenodd" d="M831 74.7L830.5 76L830.5 96L831 97L920 97L928 97.6L932 99.3L934.3 102L935.3 105L935.6 109L935.7 183L937 183.6L961 183.6L961.7 183L961.4 102L960.1 95L958.4 90L955.2 85L952 81.8L947 78.7L942 76.9L937 75.8L929 75ZM846 149.3L845.6 150L845.6 205L845 205.8L819.6 206L819.2 207L819.2 227L820 228L972 228L973 227L973 207L972 205.8L966 205.8L917 205.7L916.5 205L916.5 150L916 149.2L891 149.2L890.5 150L890.5 205L890 205.8L872 205.6L871.6 205L871.6 150L871 149.2Z"/>
+<path id="l4" fill-rule="evenodd" d="M1037 63.8L1036.7 65L1036.7 76L1036 76.6L997 76.6L996.2 77L996 97.1L997 97.9L1062 97.9L1103 97.9L1103.6 97L1103.5 77L1103 76.6L1063 76.6L1062.5 76L1062.5 65L1062 63.6ZM1119 72.9L1117.8 74L1117.8 227L1118.2 228L1119 228.3L1142 228.3L1143.5 228L1143.8 227L1143.8 74L1143 72.9ZM1043 104.9L1035 105.8L1027 107.8L1020 110.8L1014 114.8L1009.9 119L1006.7 124L1004.7 129L1003.6 135L1003.6 166L1004.7 172L1006.6 177L1009.7 182L1011.5 184L1015 187.3L1018 189.3L1024 192.3L1036 196L1036 205L1035 206L996 206L995.5 207L995.5 227L996 228.3L1064 228.3L1107 228.3L1108 227.8L1108.2 207L1107 206L1063 206L1061.9 205L1062.1 196L1073 193.2L1078 191.1L1083 188.3L1089 182.8L1091.3 180L1093.4 176L1095.2 171L1096.2 163L1096.2 139L1095.4 131L1093.4 125L1090 119.4L1084 113.6L1078 110L1072 107.6L1064 105.7L1055 104.7ZM1047.2 127L1051 126.9L1058 127.7L1061 128.6L1065 130.6L1068.3 134L1069.3 136L1070.2 140L1070.3 160L1069.3 165L1068.4 167L1066.7 169L1064 171.1L1058 173.4L1053 174.2L1046 174.2L1041 173.3L1036 171.3L1034 170L1032 168L1030.7 166L1029.6 162L1029.5 140L1030.8 135L1033 132L1036 129.8L1042 127.6Z"/>
+<path id="den" fill-rule="evenodd" d="M316 34L315.8 35L315.7 43L315 43.4L314 43.4L313.6 43L313.5 35L313 34.3L311 34.3L310.3 35L310.3 57L311 57.6L313 57.6L313.5 57L313.5 54L313.5 47L314 46.4L315 46.3L315.8 47L315.8 58L316 58.3L317 58.8L318 58.8L319 58.5L319.3 58L319.3 35L319 33.8L317 33.6ZM337 33.6L336.5 34L336.2 36L336 36.2L335 36.4L331 36.6L330.6 37L330.6 38L330.9 39L332 39.3L336 39.3L338 39.6L339 39.4L345 39.2L345.2 39L345.5 38L345.5 37L345 36.4L341 36.4L340 36.1L339.6 34L339 33.6ZM348 33.7L347.1 34L346.8 35L346.8 52L348 52.5L350 52.5L350.5 52L350.5 51L350.5 45L351 44.4L353 44.4L353.6 44L353.7 42L353 41.4L351 41.4L350.5 41L350.5 35L350.3 34L350 33.7ZM382 33.7L381.7 34L381.6 35L381.6 58L382 58.6L383 58.7L384 58.7L385 58L385 35L384.7 34L384 33.6ZM479 33.7L478.1 34L477.8 35L477.8 48L479 48.6L481 48.6L481.5 48L481.5 47L481.5 43L482 42.5L484 42.5L484.7 42L484.7 40L484 39.5L482 39.5L481.5 39L481.5 35L481.3 34L481 33.7ZM535 33.8L534 34.2L533.8 35L533.8 36L533 36.5L529 36.5L528.1 37L528.3 39L529 39.4L537 39.4L542 39.4L543 39.1L543.2 37L543 36.8L542 36.5L538 36.5L537.4 36L537.4 35L537 33.8ZM545 34L544.8 35L544.8 58L545 58.4L546 58.8L548 58.7L548.4 58L548.4 35L548.3 34L548 33.7L546 33.7ZM377 34.3L376.6 35L376.6 38L376.4 39L376 39.3L374 39.3L372 36.7L370 35.6L369 35.5L368 35.6L366 36.8L364.6 39L363.9 42L363.6 45L364 48L364.5 50L365.6 52L367 53.2L368 53.5L370 53.5L371 53.3L372 52.5L374 49.9L376 49.9L376.6 51L376.6 57L377 57.5L378 57.6L379 57.6L379.9 57L379.9 35L379 34.2ZM406 34.6L405.6 35L405.5 37L404.4 39L403 40.4L402 41.1L399 42.3L398 42.5L397.4 43L397.6 44L398.3 45L399 45.4L400 45.2L403 44.1L404 43.6L406 42.1L407 40.8L408 40.6L408.3 41L409.2 42L411 43.5L413 44.5L416 45.4L417 45L417.8 43L417 42.5L416 42.3L414 41.5L411.7 40L410.7 39L409.7 37L409.5 35L409 34.5ZM432 35.8L431.2 37L431.2 38L432 38.7L445 38.7L445.7 39L446.1 40L446 41L445.4 49L446 49.6L448 49.8L448.9 49L449.4 46L449.6 37L449.2 36L449 35.8ZM463 35.4L462.3 36L462.5 38L463 38.3L466 38.3L467 38.7L467.2 39L466.3 42L465.6 43L464 44.5L462 45.6L461.6 46L462.6 48L463 48.4L464 48.4L466 47.3L468.3 45L469 43.8L471 45.6L473 47.1L474 47.5L475 47.6L476.2 46L476.2 45L474.3 44L473 42.9L472 41.7L471.6 41L471.1 39L472 38.3L475 38.3L475.5 38L475.8 36L475 35.4ZM498 35.4L497 36L497 37L497.5 38L498 38.3L510 38.3L511 38.7L511.2 39L511.2 40L511 40.3L510 40.9L498 40.9L497.7 41L497.1 42L497.2 49L498 49.4L503 49.4L504 50L504 52L503.5 53L503 53.2L495 53.2L494.5 54L494.5 55L494.9 56L495 56.1L516 56.1L517 55.7L517.3 55L517.3 54L517 53.5L516 53.2L508 53.1L507.5 52L507.5 50L508 49.5L514 49.4L515 49.2L515.2 49L515.3 48L515.3 47L515 46.7L514 46.5L502 46.5L501 46.4L500.6 46L500.7 44L501 43.7L514 43.6L514.6 43L514.6 36L514 35.4ZM299 36.6L298.5 37L298.4 38L298.4 52L298.7 53L299 53.3L304 53.1L308 52.6L309.1 52L308.6 50L308 49.7L307 49.8L303 50.3L302.3 50L301.9 49L301.9 41L301.9 40L303 39.5L307 39.5L307.6 39L307.5 37L307 36.6ZM368.9 39L370 39.4L370.5 40L371.2 42L371.3 43L371.3 47L370.6 49L369.8 50L369 50.3L368 49.7L367.5 49L367 47L366.8 45L366.9 43L367.6 40L368 39.5ZM335 40.7L333.3 42L332.5 43L332 45L332.5 47L334 48.6L335 49.2L336 49.5L338 49.7L341 49.3L343 47.8L343.6 47L344.3 45L343.7 43L343 42L341 40.6L340 40.4L338 40.2ZM533 40.7L530.7 42L529.9 43L529.6 44L529.5 45L529.5 46L529.9 47L531 48.3L533 49.4L533.7 50L533.8 51L533 51.7L528 51.8L527.8 52L527.7 53L527.9 54L529 54.6L538 54.4L540 54.2L543 53.7L543.6 53L543.6 52L543 51.2L538 51.5L537.4 51L537.5 50L538 49.4L539 49.1L540 48.4L541.4 47L541.7 45L541.3 43L540 41.6L538 40.6L536 40.4ZM336.9 43L338 42.8L339 42.9L340 43.4L340.5 44L340.7 45L340.5 46L340 46.5L339 46.9L338 47L337 46.8L336 46.4L335.6 46L335.4 45L335.6 44L336 43.5ZM374.5 43L375 42.2L376 42.2L376.6 43L376.6 46L376.1 47L375 47L374.5 46ZM533.3 44L534 43.4L535 43.1L536 43.1L537 43.3L538.1 44L538.4 45L538 46.2L537 46.7L536 47L535 47L534 46.6L533.2 46L532.8 45ZM434 45.3L433.6 46L433.6 52L433 52.9L430 52.9L429 53.7L428.9 55L430 55.7L451 55.7L451.6 55L451.6 54L451 52.9L444 52.9L443.5 52L443.5 46L443 45.1L441 45L440 45.8L439.9 52L439 52.9L438 52.9L437.3 52L437.3 46L437 45.3L436 45L435 45ZM397 47.4L396.3 48L396.5 50L397 50.4L405 50.4L405.6 51L405.6 58L406 58.6L408 58.8L409 58.6L409.4 58L409.4 51L410 50.4L418 50.4L418.7 50L418.9 49L418.9 48L418 47.4ZM469 49.6L467 50.5L466.3 51L465.4 52L464.8 53L464.7 54L464.9 55L466 56.7L467 57.5L469 58.3L470 58.5L473 58.7L477 58.5L480 57.3L481.2 56L481.6 55L481.6 54L481.2 52L480 50.7L478 49.8L477 49.5L473 49.2ZM335 51.2L334.3 52L334.4 58L335 58.4L351 58.4L351.4 58L351.4 57L351.4 56L351 55.6L339 55.5L338 55.2L337.8 55L337.8 52L337 51.2ZM471.3 52L473 51.8L475 51.9L477 52.5L477.7 53L478.2 54L477.6 55L477 55.5L475 56L472 56.1L470 55.6L468.8 55L468.4 54L468.7 53L469 52.7Z"/>
+<g id="name"><use href="#l0"/><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/></g></defs></svg>
+<header><div>
+  <a class="name" href="#top"><svg class="mk" viewBox="188 66 262 376" aria-hidden="true"><path fill="#fff" d="M302 119L335 110V183H398V210H335V355L302 362V210H239V183H302Z"/><path fill="#3daeff" d="M190 79Q190 68 200 70L334 94V111L303 119V183H239V210H303V361L200 381Q190 383 190 372Z"/><path fill="#91d900" d="M334 111L438 86Q448 84 448 95V430Q448 441 438 439L303 405V361L334 354V210H398V183H334Z"/></svg><svg viewBox="293 62 853 168" role="img" aria-label="맑은샘교회"><use href="#name"/></svg></a>
+  <nav aria-label="주요 메뉴"><a href="#about">교회소개</a><a href="#worship">예배안내</a><a href="#groups">공동체</a><a href="#album">교회앨범</a><a href="#way">오시는 길</a></nav>
+  <a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCLCPIkly8FhrPKJkDvBXnXg"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4.8" fill="#f03"/><path d="M9.6 4.9v7.2l6.2-3.6Z" fill="#fff"/></svg>유튜브 바로가기</a>
+</div></header>
+<main id="top">
+<div class="stage"><div class="pin">
+<section class="hero">
+  <div class="title"><p class="den soft">대한예수교장로회</p>
+  <svg id="art" viewBox="293 62 853 168" role="img" aria-label="맑은샘교회">
+    <filter id="wave" x="-6%" y="-40%" width="112%" height="180%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .018" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0"/></filter>
+    <linearGradient id="dip" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="232"><stop offset=".1" style="stop-color:light-dark(#1a6cc4,var(--ink))"/><stop offset="1" style="stop-color:light-dark(#1597c2,#8fe9ec)"/></linearGradient>
+    <g id="word" fill="url(#dip)"><use href="#l0"/><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/></g>
+  </svg>
+  <p class="verse soft">내가 주는 물은 그 속에서<br>영생하도록 솟아나는 샘물이 되리라<small>요한복음 4장 14절</small></p></div>
+  <div class="end soft">
+    <h1>맑은샘에 오신 분을<br>환영하고 축복합니다.</h1>
+    <div class="btns"><a class="btn on" href="#worship">예배 시간 보기<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></a><a class="btn" href="#way">오시는 길<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16.2S3.6 11.4 3.6 7.3a5.4 5.4 0 0 1 10.8 0C14.4 11.4 9 16.2 9 16.2Z"/><circle cx="9" cy="7.3" r="1.8"/></svg></a></div>
+  </div>
+</section>
+<canvas id="water" aria-hidden="true"></canvas>
+<section class="vision" id="about">
+  <p class="year">2027년 교회 표어</p>
+  <h2>예수님의 계보에 <br>들어가자</h2>
+  <p>낳고, 세우고, 만들자</p>
+  <small>마태복음 1장 1절</small>
+  <p class="wish">네 마음의 소원대로 허락하시고 <br>네 모든 도모를 이루시기를 원하노라<small>시편 20편 4절</small></p>
+</section>
+<section class="scene intro"><div class="way">
+  <h2>사람보다 하나님을 섬기고,<br>건물보다 사람을 세웁니다.</h2>
+  <p class="lead">강해설교와 말씀묵상으로 죄를 떠나 순결한 삶을 배우고, 세상을 유익하게 하는 삶을 살아갑니다.</p>
+</div></section>
+<section class="scene groups" id="groups">
+  <h2>공동체</h2>
+  <ul class="ages">
+      <li><svg class="emo" viewBox="0 0 316 176" aria-hidden="true"><g transform="translate(12.8 28.16) scale(0.84)"><g class="p"><path fill="#8b7066" d="M41 66C39 36 57 23 80 23S121 36 119 66V90Q119 102 107 102H53Q41 102 41 90Z"/><path fill="#b4d5f5" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#8b7066" d="M45 70C43 40 57 26 80 26S117 40 115 70C105 61 93 58 80 58S55 61 45 70Z"/><g fill="#33466b"><circle cx="68" cy="72" r="2.9"/><circle cx="92" cy="72" r="2.9"/></g><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M74 84Q80 89 86 84"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g><path fill="#f3a596" d="M80 163C66 153 63 144 69 139C74 135 79 139 80 143C81 139 86 135 91 139C97 144 94 153 80 163Z"/><circle cx="64" cy="157" r="7.5" fill="#fbe3d3"/><circle cx="96" cy="157" r="7.5" fill="#fbe3d3"/></g></g><g transform="translate(167.2 24.64) scale(0.86)"><g class="p"><g class="wave"><path fill="none" stroke="#8ccdf0" stroke-width="18" d="M112 146L136 116"/><circle cx="141" cy="108" r="7.5" fill="#fbe3d3"/></g><circle cx="38" cy="58" r="13" fill="#6f5a58"/><circle cx="122" cy="58" r="13" fill="#6f5a58"/><path fill="#8ccdf0" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#6f5a58" d="M45 70C43 40 57 26 80 26S117 40 115 70C106 62 98 54 95 45C86 57 66 66 45 70Z"/><g fill="#33466b"><circle cx="68" cy="72" r="2.9"/><circle cx="92" cy="72" r="2.9"/></g><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M74 84Q80 89 86 84"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g></g></g><g transform="translate(94 35.2) scale(0.8)"><g class="p"><path fill="#7fd0c4" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#3d4a66" d="M46 68C42 40 57 26 81 26S118 41 114 68C110 63 107 58 106 52C96 54 84 51 76 45C70 52 61 54 54 54C53 60 50 64 46 68Z"/><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M63 73Q68 68 73 73M87 73Q92 68 97 73M73 83Q80 90 87 83"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g></g></g></svg><h3>유초등부</h3><p>주일 오전 9시 30분</p></li>
+      <li><svg class="emo duo" viewBox="-40 0 316 176" aria-hidden="true"><g transform="translate(2.4 5.28) scale(0.97)"><g class="p"><path fill="#5fa9de" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="none" stroke="#3f7fb8" stroke-width="7" d="M54 118V176M106 118V176"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#3d4a66" d="M46 68C42 40 57 26 81 26S118 41 114 68C110 63 107 58 106 52C96 54 84 51 76 45C70 52 61 54 54 54C53 60 50 64 46 68Z"/><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M63 73Q68 68 73 73M87 73Q92 68 97 73M73 83Q80 90 87 83"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g></g></g><g transform="translate(84.4 14.08) scale(0.92)"><g class="p"><path fill="#6f5a58" d="M104 34C128 26 138 50 130 74C126 86 116 88 112 82C120 68 116 52 104 50Z"/><path fill="#a3dce8" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#6f5a58" d="M45 70C43 40 57 26 80 26S117 40 115 70C106 62 98 54 95 45C86 57 66 66 45 70Z"/><g fill="#33466b"><circle cx="68" cy="72" r="2.9"/><circle cx="92" cy="72" r="2.9"/></g><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M74 84Q80 89 86 84"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g><path fill="#fff" d="M80 146Q68 138 52 141V166Q68 163 80 170Q92 163 108 166V141Q92 138 80 146Z"/><path fill="none" stroke="#b9d9ea" stroke-width="2.4" d="M80 147V169"/><circle cx="51" cy="156" r="7.5" fill="#fbe3d3"/><circle cx="109" cy="156" r="7.5" fill="#fbe3d3"/></g></g></svg><h3>중고등부</h3><p>주일 오전 9시 30분</p></li>
+      <li><svg class="emo" viewBox="0 0 316 176" aria-hidden="true"><g transform="translate(0 0) scale(1)"><g class="p"><path fill="#4f9bd3" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#3d4a66" d="M45 74C42 42 57 26 80 26S118 42 115 74C104 66 92 58 84 44C78 58 62 68 45 74Z"/><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M63 73Q68 68 73 73M87 73Q92 68 97 73M73 83Q80 90 87 83"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g><path fill="none" stroke="#33466b" stroke-width="6" d="M108 140L98 114"/><circle cx="96" cy="108" r="7.5" fill="#8b9bb5"/><circle cx="109" cy="144" r="7.5" fill="#fbe3d3"/><g class="note"><path fill="none" stroke="#4f9bd3" stroke-width="3.4" d="M24 44V22L36 18"/><ellipse cx="19.5" cy="45" rx="5.5" ry="4.2" fill="#4f9bd3"/></g></g></g><g transform="translate(157.6 3.52) scale(0.98)"><g class="p"><g class="wave"><path fill="none" stroke="#a9c8f0" stroke-width="18" d="M112 146L136 116"/><circle cx="141" cy="108" r="7.5" fill="#fbe3d3"/></g><circle cx="80" cy="20" r="12" fill="#4b4658"/><path fill="#a9c8f0" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#4b4658" d="M45 70C43 40 57 26 80 26S117 40 115 70C106 62 98 54 95 45C86 57 66 66 45 70Z"/><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M63 73Q68 68 73 73M87 73Q92 68 97 73M73 83Q80 90 87 83"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g></g></g><g transform="translate(82 8.8) scale(0.95)"><g class="p"><path fill="#8b7066" d="M41 66C39 36 57 23 80 23S121 36 119 66V122Q119 134 107 134H53Q41 134 41 122Z"/><path fill="#9adfd0" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#8b7066" d="M45 74C42 42 57 26 80 26S118 42 115 74C104 66 92 58 84 44C78 58 62 68 45 74Z"/><g fill="#33466b"><circle cx="68" cy="72" r="2.9"/><circle cx="92" cy="72" r="2.9"/></g><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M74 84Q80 89 86 84"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g><path fill="none" stroke="#9c7a62" stroke-width="7" d="M84 152L138 128"/><path fill="#dcb48c" d="M52 142C62 132 74 137 81 140S96 138 98 148 90 160 84 164 72 178 58 174 42 154 52 142Z"/><circle cx="71" cy="155" r="6" fill="#9c7a62"/><circle cx="112" cy="140" r="7.5" fill="#fbe3d3"/></g></g></svg><h3>청년</h3><p>예배 섬김, 단기선교</p></li>
+      <li><svg class="emo duo" viewBox="-40 0 316 176" aria-hidden="true"><g transform="translate(0 0) scale(1)"><g class="p"><path fill="#4585bd" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#fff" d="M66 113L80 134 94 113 88 110H72Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#6e7890" d="M46 68C42 40 57 26 81 26S118 41 114 68C110 63 107 58 106 52C96 54 84 51 76 45C70 52 61 54 54 54C53 60 50 64 46 68Z"/><g fill="#33466b"><circle cx="68" cy="72" r="2.9"/><circle cx="92" cy="72" r="2.9"/></g><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M74 84Q80 89 86 84"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g><g fill="none" stroke="#33466b" stroke-width="2.6"><circle cx="68" cy="72" r="9.5"/><circle cx="92" cy="72" r="9.5"/><path d="M77.5 71Q80 69 82.5 71"/></g><rect x="60" y="140" width="40" height="36" rx="3" fill="#2f5f93"/><path fill="none" stroke="#e9f4fb" stroke-width="3.4" d="M80 146V166M73 153H87"/><circle cx="58" cy="158" r="7.5" fill="#fbe3d3"/><circle cx="102" cy="158" r="7.5" fill="#fbe3d3"/></g></g><g transform="translate(82.8 10.56) scale(0.94)"><g class="p"><path fill="#75605e" d="M43 60C36 34 57 22 80 22S124 34 117 60C126 72 122 92 107 95H53C38 92 34 72 43 60Z"/><path fill="#9ed3ef" d="M30 176C30 134 48 116 68 113Q80 124 92 113C112 116 130 134 130 176Z"/><path fill="#f1cfbb" d="M69 90H91V116Q80 128 69 116Z"/><circle cx="48" cy="70" r="6" fill="#fbe3d3"/><circle cx="112" cy="70" r="6" fill="#fbe3d3"/><ellipse cx="80" cy="66" rx="32" ry="35" fill="#fbe3d3"/><path fill="#75605e" d="M45 70C43 40 57 26 80 26S117 40 115 70C106 62 98 54 95 45C86 57 66 66 45 70Z"/><g fill="none" stroke="#33466b" stroke-width="2.6"><path d="M63 73Q68 68 73 73M87 73Q92 68 97 73M73 83Q80 90 87 83"/></g><g fill="#f5b5a4" opacity=".55"><ellipse cx="60" cy="81" rx="6" ry="3.8"/><ellipse cx="100" cy="81" rx="6" ry="3.8"/></g><path fill="#fbe3d3" d="M80 134C72 142 69 153 71 166H89C91 153 88 142 80 134Z"/><path fill="none" stroke="#e3b8a2" stroke-width="2" d="M80 139V165"/></g></g></svg><h3>장년</h3><p>주일, 수요, 금요예배</p></li>
+    </ul>
+</section>
+<section class="scene worship" id="worship">
+  <h2>예배 안내</h2>
+  <div class="week"><div class="dial"><p class="next"><span>다음 예배</span><b id="next">매주 주일 오전 10시 50분</b></p></div>
+  <ul class="times" id="times"></ul></div>
+</section>
+</div></div><section class="pastor"><div class="way">
+  <h2><span>담임목사</span>이대환</h2>
+  <div class="face"><img src="pastor.webp" width="900" height="893" alt="이대환 담임목사" loading="lazy"></div>
+  <ul class="bio">
+    <li>총신대 신학대학원, 선교대학원(선교원) 박사원</li>
+    <li>Reformed Theological Seminary 목회상담 박사</li>
+    <li>총신대 신학대학원 제자모임 지도 및 제자선교회 대표</li>
+    <li>케칼하토브 사역 연구소, 심층해석학교 대표</li>
+  </ul>
+</div></section>
+<section class="word"><div class="way">
+  <div><p style="margin:0">2026년 12월 27일 주일 말씀</p><h2>쉬지 않으시는 하나님</h2><p>이사야 62장 1-9절, 이대환 목사</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCLCPIkly8FhrPKJkDvBXnXg"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.2" y="3.4" width="15.6" height="11.2" rx="3.2"/><path d="M7.4 6.7v4.6l4-2.3Z" fill="currentColor"/></svg>설교 영상 더 보기</a></div></div>
+  <ol><li>쉬지 않으시는 하나님</li><li>새 이름으로 일컫게 되다</li><li>어떻게 살아야 하는가?</li><li>하나님의 은혜와 보상</li></ol>
+</div><div class="vids" id="vids"></div></section>
+<section class="gallery" id="album">
+  <h2>교회앨범</h2>
+  <figure class="photo" aria-label="교회 사진">
+    <div class="frame"><div class="show" id="show" tabindex="0"></div><span class="turn" id="turn" hidden><button type="button" aria-label="이전 사진"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5L4 10L9 15"/></svg></button><button type="button" aria-label="다음 사진"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15"/></svg></button></span></div>
+    <figcaption><b id="cap"></b><span id="when"></span></figcaption>
+  </figure>
+</section>
+<section id="way"><div class="way">
+  <div><h2>오시는 길</h2><p class="btns"><a class="btn on" href="tel:010-9892-8311">전화하기</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%ED%8C%90%EA%B5%90%EB%A1%9C%20519">지도 보기</a></p>
+  <dl><dt>주소</dt><dd>경기도 성남시 분당구 판교로 519,<br>탑마을경남아너스빌아파트 상가 2층 (야탑동)</dd><dt>전화</dt><dd><a class="tel" href="tel:010-9892-8311">010-9892-8311</a></dd><dt>주차</dt><dd>상가 주차장을 이용해 주세요.</dd></dl></div>
+  <figure class="map"><svg class="long" viewBox="16 50 440 660" role="img" aria-label="야탑역 2번 출구에서 교회까지 걸어오는 약도. 성남대로를 따라 내려오다 성남농협에서 왼쪽으로, 돌마초등학교를 지나 오른쪽으로 돌아 곧장 내려오면 교회입니다. 약 12분 걸립니다.">
+    <path class="area" d="M187 304L282 304 275 399 182 397ZM155 483L250 467 448 471 447 515 423 515 421 545 314 617 282 639 159 617 152 612Z"/>
+    <path class="creek" d="M-20 485L42 490 93 487 145 473 198 463 253 459 293 460 403 463 480 462"/>
+    <path class="road" stroke-width="34" d="M122 -20V262L120 420 122 490V760"/>
+    <path class="road" stroke-width="24" d="M-20 706L68 710 141 711 192 710 228 700 299 642 337 616 417 568 480 534"/>
+    <path class="road" stroke-width="18" d="M-20 263H145L179 262 261 268 322 277 427 298 480 306"/>
+    <path class="road" stroke-width="11" d="M288 273L286 442 284 505 277 540 292 578 310 599"/>
+    <path class="go" pathLength="1" d="M156 110L143 116V258Q143 264 149 264L179 265 261 271 281 274Q288 275 288 282L286 442 284 505 277 540 292 578 311 602"/>
+    <circle class="dot" cx="156" cy="110" r="9"/>
+    <text x="174" y="108">야탑역 2번 출구</text><text class="s" x="174" y="129">수인분당선</text>
+    <text class="s" x="82" y="190" text-anchor="end">성남대로</text>
+    <text x="166" y="295">성남농협</text>
+    <text x="231" y="357" text-anchor="middle">돌마초</text>
+    <text x="306" y="338">장승백이</text><text x="306" y="360">어린이공원</text>
+    <text class="s" x="410" y="448" text-anchor="middle">야탑천</text>
+    <text x="205" y="545" text-anchor="middle">경남</text><text x="205" y="567" text-anchor="middle">아너스빌</text>
+    <text class="s" x="372" y="640">판교로</text>
+    <text class="s" x="96" y="690" text-anchor="end">하탑사거리</text>
+    <rect class="badge" x="304" y="392" width="126" height="36" rx="18"/><text class="min" x="367" y="417" text-anchor="middle">걸어서 12분</text>
+    <path fill="#e5484d" stroke="#fff" stroke-width="2.5" d="M311 604C305 593 294 584 294 570A17 17 0 0 1 328 570C328 584 317 593 311 604Z"/><circle cx="311" cy="570" r="6.5" fill="#fff"/>
+    <text x="340" y="574" style="font-size:20px;font-weight:800">맑은샘교회</text><text class="s" x="340" y="595">상가 2층</text>
+  </svg><svg class="flat" viewBox="16 34 440 362" role="img" aria-label="야탑역 2번 출구에서 교회까지 걸어오는 약도. 성남대로를 따라 내려오다 성남농협에서 왼쪽으로, 돌마초등학교를 지나 오른쪽으로 돌아 곧장 내려오면 교회입니다. 약 12분 걸립니다.">
+    <path class="area" d="M187 176.3L282 176.3 275 231.4 182 230.3ZM155 280.1L250 270.9 448 273.2 447 298.7 423 298.7 421 316.1 314 357.9 282 370.6 159 357.9 152 355Z"/>
+    <path class="creek" d="M-20 281.3L42 284.2 93 282.5 145 274.3 198 268.5 253 266.2 293 266.8 403 268.5 480 268"/>
+    <path class="road" stroke-width="34" d="M122 -11.6V152L120 243.6 122 284.2V440.8"/>
+    <path class="road" stroke-width="24" d="M-20 409.5L68 411.8 141 412.4 192 411.8 228 406 299 372.4 337 357.3 417 329.4 480 309.7"/>
+    <path class="road" stroke-width="18" d="M-20 152.5H145L179 152 261 155.4 322 160.7 427 172.8 480 177.5"/>
+    <path class="road" stroke-width="11" d="M288 158.3L286 256.4 284 292.9 277 313.2 292 335.2 310 347.4"/>
+    <path class="go" pathLength="1" d="M156 63.8L143 67.3V149.6Q143 153.1 149 153.1L179 153.7 261 157.2 281 158.9Q288 159.5 288 163.6L286 256.4 284 292.9 277 313.2 292 335.2 311 349.2"/>
+    <circle class="dot" cx="156" cy="63.8" r="9"/>
+    <text x="174" y="62">야탑역 2번 출구</text><text class="s" x="174" y="83">수인분당선</text>
+    <text class="s" x="92" y="112" text-anchor="end">성남대로</text>
+    <text x="166" y="136">성남농협</text>
+    <text x="231" y="211" text-anchor="middle">돌마초</text>
+    <text x="306" y="195">장승백이</text><text x="306" y="216">어린이공원</text>
+    <text class="s" x="58" y="266" text-anchor="middle">야탑천</text>
+    <text x="210" y="312" text-anchor="middle">경남</text><text x="210" y="333" text-anchor="middle">아너스빌</text>
+    <text class="s" x="376" y="374">판교로</text>
+    <rect class="badge" x="304" y="225" width="126" height="34" rx="17"/><text class="min" x="367" y="249" text-anchor="middle">걸어서 12분</text>
+    <g transform="translate(0 -254)"><path fill="#e5484d" stroke="#fff" stroke-width="2.5" d="M311 604C305 593 294 584 294 570A17 17 0 0 1 328 570C328 584 317 593 311 604Z"/><circle cx="311" cy="570" r="6.5" fill="#fff"/></g>
+    <text x="336" y="309" style="font-size:20px;font-weight:800">맑은샘교회</text><text class="s" x="336" y="329">상가 2층</text>
+  </svg></figure>
+</div></section>
+</main>
+<footer><canvas id="sea" aria-hidden="true"></canvas><div class="ft"><div class="who"><div class="sign" role="img" aria-label="대한예수교장로회 맑은샘교회"><svg viewBox="188 66 262 376" aria-hidden="true"><path fill="#fff" d="M302 119L335 110V183H398V210H335V355L302 362V210H239V183H302Z"/><path fill="#3daeff" d="M190 79Q190 68 200 70L334 94V111L303 119V183H239V210H303V361L200 381Q190 383 190 372Z"/><path fill="#91d900" d="M334 111L438 86Q448 84 448 95V430Q448 441 438 439L303 405V361L334 354V210H398V183H334Z"/></svg><svg class="lt" viewBox="293 33 853 197" aria-hidden="true"><use href="#name"/><use href="#den"/></svg></div>
+  <p class="wel">맑은샘에 오신 분을 환영하고 축복합니다.</p>
+  <address>경기도 성남시 분당구 판교로 519,<br>탑마을경남아너스빌아파트 상가 2층 (야탑동)<br><a class="call" href="tel:010-9892-8311">문의: 010-9892-8311</a></address></div>
+  <div class="hrs"><h3>예배 시간</h3><ul id="hrs"></ul></div>
+  <div class="tour"><h3>둘러보기</h3><ul><li><a href="#about">교회소개</a></li><li><a href="#worship">예배안내</a></li><li><a href="#groups">공동체</a></li><li><a href="#album">교회앨범</a></li><li><a href="#way">오시는 길</a></li></ul></div>
+  <div class="go"><h3>바로가기</h3><ul><li><a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCLCPIkly8FhrPKJkDvBXnXg">유튜브</a></li><li><a target="_blank" rel="noopener" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%ED%8C%90%EA%B5%90%EB%A1%9C%20519">카카오맵</a></li></ul></div>
+  <div class="end"><small>© <span id="yr">2027</span> 맑은샘교회</small><a class="up" href="#top">맨 위로<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4.5 7.5 9 3l4.5 4.5"/></svg></a></div></div></footer>
+<script src="water.js"></script>
+<script>
+{
+// 예배 시간은 여기만 고치면 됩니다. day: 0=일 1=월 2=화 3=수 4=목 5=금 6=토
+const W=[
+ {name:'유초등부, 중고등부',day:0,h:9,m:30,kids:1},
+ {name:'주일예배',day:0,h:10,m:50},
+ {name:'수요예배',day:3,h:19,m:50},
+ {name:'금요예배',day:5,h:20,m:50},
+ {name:'새벽기도',h:7,m:0,note:'임시 시간'}];
+// 특별 예배: 날짜가 지나면 화면에서 저절로 사라집니다. 월은 0부터 셉니다(11 = 12월).
+const S=[{name:'신년예배',d:new Date(2026,11,31,22,0),h:22,m:0,note:'가족이 함께 새해를 맞는 예배'}];
+const D='일월화수목금토',now=new Date();
+const t=w=>(w.h<12?'오전 ':'오후 ')+(w.h%12||12)+'시'+(w.m?' '+w.m+'분':'');
+const md=d=>`${d.getMonth()+1}월 ${d.getDate()}일(${D[d.getDay()]})`;
+const soon=S.filter(s=>s.d>now);
+const n=[...soon.map(w=>({w,d:w.d})),...W.filter(w=>w.day!==undefined&&!w.kids).map(w=>{const d=new Date(now);d.setDate(d.getDate()+(w.day-d.getDay()+7)%7);d.setHours(w.h,w.m,0,0);if(d<=now)d.setDate(d.getDate()+7);return{w,d}})].sort((a,b)=>a.d-b.d)[0];
+const day=w=>w.day===0?"주일":w.day?D[w.day]+"요일":"",clock=w=>(w.h<12?"오전 ":"오후 ")+(w.h%12||12)+":"+String(w.m).padStart(2,"0");
+document.getElementById("times").innerHTML=[...soon,...W].map(w=>`<li class="${w===n.w?"now":""}"><b>${w===n.w?`<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .8C7.700 4.300 11 7 11 10.400A5 5 0 0 1 1 10.400C1 7 4.300 4.300 6 .8Z"/></svg>`:""}${w.name}${w.note?`<small>${w.note}</small>`:""}</b><strong><i>${w.d?md(w.d):day(w)}</i>${clock(w)}</strong></li>`).join("");
+// 물방울 안: 가장 가까운 예배를 오늘, 내일, 요일로 알려 줍니다.
+{const a=new Date(now),b=new Date(n.d);a.setHours(0,0,0,0);b.setHours(0,0,0,0);const k=Math.round((b-a)/864e5),x=document.getElementById("next");x.innerHTML=`<em>${k===0?"오늘":k===1?"내일":n.w.d?md(n.w.d):day(n.w)}</em><em>${clock(n.w)}</em>`;if(n.w.d)x.previousElementSibling.textContent=n.w.name}
+document.getElementById("hrs").innerHTML=W.filter(w=>w.day!==undefined).map(w=>`<li><span>${w.name}</span><b>${D[w.day]} ${(w.h<12?"오전 ":"오후 ")+(w.h%12||12)+":"+String(w.m).padStart(2,"0")}</b></li>`).join("");document.getElementById("yr").textContent=now.getFullYear();
+// 설교 영상: 새 영상은 여기만 바꾸면 됩니다. id 는 유튜브 주소의 v= 뒤 글자입니다.
+const V=[{id:"27rlhlKgguk",img:"sermon-27rlhlKgguk.jpg",name:"2027년, 낳고 낳아 가문을 세우라",when:"2026년 12월 31일 신년예배"},{id:"CFk46Gjv7YA",img:"sermon-1227.jpg",name:"쉬지 않으시는 하나님",when:"2026년 12월 27일 주일예배"}];
+const vids=document.getElementById("vids");vids.innerHTML=V.map(v=>`<div class="vid"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}" data-id="${v.id}" aria-label="${v.name} 영상 보기"><img src="${v.img}" width="1280" height="720" loading="lazy" decoding="async" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg></i></a><p><b>${v.name}</b>${v.when}</p></div>`).join("");
+// 교회 주소로 옮긴 뒤에는 그 자리에서 바로 재생되고, 클로드 주소에서는 유튜브가 새 창으로 열립니다.
+vids.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||self!==top||/claude/.test(location.hostname)||!location.protocol.startsWith("http"))return;e.preventDefault();const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0`;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.title=a.getAttribute("aria-label");a.replaceWith(f)});
+}
+// 사진 슬라이드. 사진을 추가할 때는 아래에 한 줄씩 더하면 됩니다. pos 는 잘릴 때 남길 위치입니다.
+{
+const PHOTOS=[
+ {src:"christmas.webp",cap:"맑은샘교회 성탄절",date:"2026년 12월 25일",alt:"예배당 성탄 트리 옆에 모여 손하트를 하며 웃고 있는 맑은샘교회 성탄절 단체 사진",pos:"50% 100%"},
+ {src:"retreat.webp",cap:"맑은샘교회 여름 수련회",date:"2026년 8월 16일",alt:"통나무집 앞에 모여 손을 내밀며 웃고 있는 맑은샘교회 여름 수련회 단체 사진",pos:"50% 82%"}];
+const g=id=>document.getElementById(id),show=g("show"),turn=g("turn"),fig=show.closest("figure"),N=PHOTOS.length;
+show.append(...PHOTOS.map((p,i)=>{const m=new Image();m.decoding="async";if(i)m.loading="lazy";m.alt=p.alt||p.cap;m.style.objectPosition=p.pos||"50% 50%";m.src=p.src;return m}));
+const go=i=>show.scrollTo({left:i*show.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+const step=d=>go((at+d+N)%N);
+turn.hidden=N<2;[...turn.children].forEach((b,j)=>b.onclick=()=>step(j?1:-1));
+let seen=false,held=false,timer=0;
+// 5초마다 다음 사진으로 넘어갑니다. 마우스를 올리거나 손을 대고 있으면 잠깐 멈춥니다.
+const run=()=>{clearTimeout(timer);if(N>1&&seen&&!held&&!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setTimeout(()=>{step(1);run()},5000)};
+let at=-1;
+const sync=()=>{const i=Math.min(N-1,Math.max(0,Math.round(show.scrollLeft/show.clientWidth)||0));if(i===at)return;at=i;g("cap").textContent=PHOTOS[i].cap;g("when").textContent=PHOTOS[i].date||"";run()};
+show.addEventListener("scroll",sync,{passive:true});sync();
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()},{threshold:.4}).observe(show);
+for(const [n,v] of [["pointerenter",1],["pointerdown",1],["pointerleave",0],["pointerup",0],["pointercancel",0]])fig.addEventListener(n,e=>{held=!!v||(n==="pointerup"&&e.pointerType==="mouse");run()});
+fig.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){held=true;run()}});fig.addEventListener("focusout",()=>{held=false;run()});
+}
+// 스크롤 움직임. 기기에서 '동작 줄이기'를 켠 분께는 멈춘 화면을 보여 줍니다.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=x=>Math.min(1,Math.max(0,x)),sm=x=>(x=cl(x),x*x*(3-2*x)),ez=x=>1-(1-cl(x))**3,sg=x=>(x=cl(x),x*x*x*(x*(6*x-15)+10)),mix=(a,b,k)=>a+(b-a)*k;
+const root=document.documentElement,lite=matchMedia('(pointer:coarse)').matches||innerWidth<=760;
+const stage=$('.stage'),pin=$('.pin'),art=$('#art'),soft0=$$('.soft'),title=$('.title'),vis=$('.vision'),foot=$('footer');
+const cv=$('#water'),cs=$('#sea');
+const paint=window.Water&&Water(cv),paintSea=paint&&Water(cs);
+root.classList.add('mo');
+// 무대 위 장면의 자리(단위: 화면 높이). 메뉴를 누르면 이 자리로 갑니다.
+const END=9,JUMP={about:1.95,groups:6.1,worship:8.9};
+if(paint){root.classList.add('gl');for(const k in JUMP){document.getElementById(k).removeAttribute('id');const m=document.createElement('span');m.id=k;m.className='jump';m.style.setProperty('--s',JUMP[k]/END);stage.append(m)}}
+const tint=document.createElement('div'),pond=document.createElement('canvas');tint.id='tint';pond.id='pond';if(paint)document.body.prepend(tint,pond);let paintPond=null,odd=0;
+const word=$('#word'),letters=$$('#word>*'),wave=$('#wave feDisplacementMap'),soft=$('#wave feGaussianBlur');
+const items=[];
+const add=(s,fn)=>$$(s).forEach((e,i)=>{e.dataset.m='';e.style.setProperty('--y',fn(i)+'px');items.push({e,i})});
+if(!paint){add('.intro h2,.worship h2,.groups h2',()=>70);add('.lead,.next',()=>40);add('.times li,.ages li',()=>30)}
+add('.pastor h2,.word h2,#album h2,#way h2',()=>40);
+add('.word p,.word .btns,dl>*',()=>28);
+add('.bio li,.word li',()=>22);
+add('.photo,.map',()=>0);add('.vid',i=>40+i*30);add('.face img',()=>36);
+
+const top=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
+const intro=[...$(".intro .way").children],gT=$(".groups h2"),seats=$$(".ages li"),wT=$(".worship h2"),dial=$(".dial"),rows=$$(".times li"),scenes=$$(".scene");
+let moved=performance.now(),drew=0,sway=0,seat=[],hub={},s=0,vh,max,start,span,pw,ph,home,footTop,footH,cur=scrollY,last=-1,busy=false,q=1,slow=0,frames=0,prev=0;
+const fit=(c,w,h,m=1)=>{const d=Math.min(2,devicePixelRatio||1,Math.sqrt((lite?5.2e5:10e5)/(w*h)))*q*m,W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}return W/w};
+// 무대 안에서의 위치
+const spot=e=>{let x=0,y=0;const w=e.offsetWidth,h=e.offsetHeight;for(;e&&e!==pin;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return{x:x+w/2,y,h}};
+const measure=()=>{
+ vh=innerHeight;max=root.scrollHeight-vh;pw=pin.offsetWidth;ph=pin.offsetHeight;
+ start=top(stage)-(parseFloat(getComputedStyle(pin).top)||0);span=Math.max(1,stage.offsetHeight-ph);
+ // 물방울 자리: 샘 위 빈 곳. PC는 오른쪽, 휴대폰은 글 아래입니다. hz 는 수평선, hit 은 물방울이 닿는 높이입니다.
+ const m=pw<=760,up=m?title.getBoundingClientRect().bottom-pin.getBoundingClientRect().top:0,hz=ph*(m?.505:.585),room=hz-up;
+ const hr=Math.max(22,Math.min(room*(m?.27:.21),pw*.085,100));
+ home={x:pw*(m?.77:.75),y:up+room*(m?.52:.50)+hr*.39,r:hr,hz,hit:hz+(ph-hz)*(m?.29:.47)};
+ footTop=top(foot);footH=foot.offsetHeight;
+ for(const o of items){const late=o.e.matches('.ages li')&&innerWidth>760?o.i*vh*.08:0;o.len=vh*(o.e.matches(".photo,.map")?.5:.36);o.from=Math.min(top(o.e)-vh*.97+late,max-o.len)}
+ if(paint){
+  seat=seats.map(e=>{const o=spot(e),r=parseFloat(getComputedStyle(e.firstElementChild).width)/1.62;return{x:o.x,y:o.y+r,r}});
+  const o=spot(dial);hub={x:o.x,y:o.y+o.h/2,r:o.h*.46};
+ }
+ last=-1;wake();
+};
+// 스크롤 위치에 따라 글자를 움직입니다.
+// 글이 a 에서 차례로 떠오르고 z 에서 물러납니다.
+const act=(els,a,z,gap=.05)=>els.forEach((e,i)=>{const t=sm((s-a-i*gap)/.42),o=z?sm((s-z)/.3):0;e.style.opacity=(t*(1-o)).toFixed(3);e.style.translate=`0 ${((1-t)*30-o*26).toFixed(1)}px`});
+const dom=P=>{
+ if(paint){
+  // 글자는 제자리에서, 내려온 물방울에 잠기듯 일렁이다 가운데부터 녹아 사라집니다.
+  const a=cl((P-.24)/.2);
+  if(!lite&&pw>760)if(a>0&&a<1){word.setAttribute('filter','url(#wave)');wave.setAttribute('scale',(51*a).toFixed(1));soft.setAttribute('stdDeviation',(.6*Math.min(1,a*8)+7*a*a).toFixed(2))}else word.removeAttribute('filter');
+  letters.forEach((e,i)=>{const k=sm((P-.27-(4-i)*.016)/.11);e.style.opacity=1-k;e.setAttribute('transform',`translate(0 ${(25*k).toFixed(1)})`)});
+  const h=1-cl((P-.16)/.12);for(const e of soft0){e.style.opacity=h;e.style.translate=`0 ${((1-h)*12).toFixed(1)}px`;e.style.visibility=h?'visible':'hidden'}
+  vis.style.visibility=s>1.25&&s<2.6?'visible':'hidden';act([...vis.children],1.33,2.3);
+  [[2.5,3.8],[5,6.95],[7.1,99]].forEach(([a,z],i)=>scenes[i].style.visibility=s>a&&s<z?'visible':'hidden');
+  act(intro,2.55,3.5);
+  act([gT],5.1,6.4);act(seats,5.42,6.35,.04);
+  act([wT],7.2);act([dial.lastElementChild],7.4);act(rows,7.3,0,.06);
+  root.classList.toggle('in',cur<start+span-40);
+ }
+ for(const o of items){const v=sm((cur-o.from)/o.len).toFixed(3);if(v!==o.v)o.e.style.setProperty('--p',o.v=v)}
+};
+// 물방울: 위에서 내려와 샘 위에 맺혀 있다가, 스크롤하면 샘으로 떨어집니다.
+let t0=0;
+const drop=(P,t)=>{
+ // 처음 열면 위에서 똑 떨어져 출렁이다 멈춥니다.
+ t0=t0||t+.35;const u=t-t0,D=.8,s=Math.max(0,u-D),calm=u>D?Math.exp(-s*2.6):0;
+ const fall=u<D?-(home.y+home.r*1.6)*(1-(Math.max(0,u)/D)**2):home.r*.5*Math.exp(-s*3.6)*Math.sin(s*10);
+ // 스크롤하면 크기 그대로 샘으로 떨어지고(HIT), 물이 튀고, 물결이 둥글게 퍼져 화면을 채웁니다.
+ const k=fit(cv,pw,ph),HIT=.27,g=cl(P/.05),f=cl((P-.03)/(HIT-.03)),B=cl((P-HIT)/.21),F=cl((P-HIT-.02)/.30);
+ const y=mix(home.y+(fall+Math.sin(t*1.1)*home.r*.06)*(1-g),home.hit,f*f),at=[home.x*k,(ph-home.hit)*k];
+ // 가만히 있을 때는 4.6초마다 작은 물방울이 샘으로 떨어져 물결을 만듭니다.
+ const c=u-1.5,e=c>0?c%4.6:-1,from=home.y+home.r*.9,fy=from+(home.hit-from)*(e/.7)**2,near=1-cl(P/.04);
+ const M=P>HIT?(P-HIT)*11:e>=.7?e-.7:c>4.6?e+3.9:99,E=sm((u-.5)/1.6)*(1-sm((P-.15)/.13));
+ paint({P:F<1?cl(u+.35):0,H:(ph-home.hz)*k,Y:at,M,E,N:[home.x*k,(ph-fy)*k],U:e>=0&&e<.7&&near>0?home.r*.13*Math.min(1,e*8)*near*k:0,
+  C:[home.x*k,(ph-y)*k],O:at,S:B<1?home.r*k:0,T:t,K:sm((f-.35)/.65)*.85,W:.010+.085*calm*(1-g)+.016*f+sway,B,J:f>.4?1:0,L:2.3,
+  F:F>0?(F*F*.7+F*.3)*Math.hypot(pw,ph)*1.75*k:0,V:mix(2.7,1,sm(F*1.1)),Q:cl((P-HIT-.03)/.55)*1.15,G:(1-f)*(1-f),A:1.6});
+};
+// 표어를 채웠던 물이 다시 한 방울로 모이고, 네 방울로 나뉘었다가(공동체), 하나로 합쳐집니다(예배 안내).
+const MEET=3.6;
+const flock=t=>{
+ const k=fit(cv,pw,ph),r0=Math.min(pw*.27,ph*.21),big=Math.hypot(pw,ph)*.82,g=sg((s-MEET)/1.08),R=big*Math.pow(r0/big,g),D=[];let go=g*(1-g)*4;
+ for(let i=0;i<4;i++){
+  const a=sg((s-4.68-i*.025)/.95),b=sg((s-6.5-(3-i)*.025)/.95),q=seat[i],arc=Math.sin(Math.PI*a)+Math.sin(Math.PI*b),up=pw>760?[-.62,.66,-.66,.62][i]*arc:0;go=Math.max(go,a*(1-a)*4,b*(1-b)*4);
+  D.push((mix(mix(pw/2,q.x,a),hub.x,b)-pw/2)/r0,(ph/2-mix(mix(ph/2,q.y,a),hub.y,b)-Math.sin(t*1.1+i*1.3)*r0*.018*(a-b))/r0+up,mix(mix(R,q.r,a),hub.r*.93,b)*(1-.2*arc)/r0);
+ }
+ let x0=1e9,x1=0,y0=1e9,y1=0;for(let i=0;i<12;i+=3){const x=pw/2+D[i]*r0,y=ph/2+D[i+1]*r0,r=D[i+2]*r0*2;x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)}
+  const bx=Math.max(0,Math.floor(x0*k)),by=Math.max(0,Math.floor(y0*k)),box=[bx,by,Math.max(1,Math.min(cv.width,Math.ceil(x1*k))-bx),Math.max(1,Math.min(cv.height,Math.ceil(y1*k))-by)];
+  paint({box,Z:1,D,C:[pw/2*k,ph/2*k],S:r0*k,T:t,W:.012+.03*go+sway,L:.2+.38*go*go,I:1-sm((g-.45)/.5),O:[home.x*k,(ph-home.hit)*k],Q:1.15});
+};
+// 맨 아래: 마지막 한 방울이 샘에 떨어집니다.
+const land=t=>{
+ const k=fit(cs,foot.offsetWidth,footH,lite?.75:1),w=foot.offsetWidth,run=Math.min(footH,vh),a=cl((cur+vh-footTop)/run);
+ const f=cl(a/.62),hit=footH-Math.min(footH*.3,190),C=[w/2*k,(hit+430*(1-f)*(1-f))*k];
+ paintSea({C,O:[w/2*k,hit*k],S:f<1?mix(Math.min(w,600)*.15,Math.min(w,600)*.045,f*f)*(1-sm((f-.88)/.12))*k:0,T:t,K:.15,W:.02,F:1e5,Q:cl((a-.60)/.4)*1.1});
+};
+// 고인 물: g 는 모인 정도, r 은 페이지 끝까지 간 정도입니다.
+const pool=t=>{
+ const w=pond.offsetWidth,h=pond.offsetHeight,r=cl((cur-start-span*.5)/(max-start-span*.5)),k=fit(pond,w,h,lite?.3:.75),H=h*k*mix(.48,.92,sm(r));
+ paintPond({P:.92,H,Y:[w*.68*k,H*.5],M:t%7,T:t*.8,I:.9});
+ pond.style.opacity=mix(.62,.80,r).toFixed(2);tint.style.opacity=mix(.6,1,r).toFixed(2);
+};
+const tick=ms=>{
+ const dt=ms-prev;prev=ms;
+ cur+=(scrollY-cur)*(1-Math.exp(-Math.min(Math.max(dt,0),50)/115));if(Math.abs(scrollY-cur)<.4)cur=scrollY;
+  // 빨리 넘길수록 방울이 살짝 더 출렁이고, 멈추면 천천히 잔잔해집니다.
+  sway+=(Math.min(.028,Math.abs(scrollY-cur)/vh*.05)-sway)*(1-Math.exp(-Math.min(Math.max(dt,0),50)/380));
+ const t=ms/1000;s=cl((cur-start)/span)*END;const P=cl(s/2.5);
+ if(cur!==last){dom(P);last=cur}
+ const a=paint&&cur<start+span+ph,b=paintSea&&cur+vh>footTop;
+ // 휴대폰은 1초에 60번까지만 그리고, 손을 떼고 읽는 동안에는 절반만 그려 열과 끊김을 줄입니다.
+ if(cur!==scrollY)moved=ms;const draw=!lite||ms-drew>(ms-moved>1500?30:12);if(draw)drew=ms;
+ if(a&&draw)s<MEET||!seat.length?drop(P,t):flock(t);if(b&&draw)land(t);
+ const c=paint&&s>3.4&&cur+vh<footTop+footH*.9;if(c){paintPond=paintPond||Water(pond);if(paintPond&&(lite?draw&&!(odd=(odd+1)%3):a||(odd^=1)))pool(t)}
+ const on=c?"visible":"hidden";if(paint&&pond.style.visibility!==on){pond.style.visibility=on;tint.style.visibility=s>3.4?"visible":"hidden"}
+ // 느린 기기에서는 선명도를 조금 낮춰 부드러움을 지킵니다.
+ if((a||b||c)&&dt>0&&dt<1000){slow+=Math.min(dt,45);if(++frames===16||frames>4&&slow>38*frames){const v=slow/frames,lo=v>38?.2:.5;if(v>19&&q>lo)q=Math.max(lo,q*Math.max(.6,Math.sqrt(16/v)));slow=frames=0}}
+ if(a||b||c||cur!==scrollY)requestAnimationFrame(tick);else busy=false;
+};
+const wake=()=>{if(!busy){busy=true;prev=performance.now();requestAnimationFrame(tick)}};
+addEventListener('scroll',wake,{passive:true});
+const ro=new ResizeObserver(measure);ro.observe(document.body);ro.observe(pin);
+measure();
+// 처음 나타날 때 멈칫하지 않도록, 화면이 열린 뒤 다음 장면을 미리 준비합니다.
+const later=(f,ms)=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):f(),ms);
+addEventListener('load',()=>{
+ later(()=>{if(paint&&!paintPond&&(paintPond=Water(pond)))pool(performance.now()/1000)},1400);
+ later(()=>{if(paintSea&&cur+vh<footTop)land(performance.now()/1000)},900);
+ later(()=>{if(paint&&pw>760&&cur<vh*.1){word.setAttribute('filter','url(#wave)');wave.setAttribute('scale','.1');soft.setAttribute('stdDeviation','.01');setTimeout(()=>{last=-1;wake()},120)}},1700);
+ later(async()=>{for(const m of $$(".face img,.vids img,.show img")){m.loading='eager';try{await m.decode()}catch{}}},2300);
+});
+}
+</script>
+</body>
+</html>
