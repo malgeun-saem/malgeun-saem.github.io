@@ -280,6 +280,11 @@ h1,h2,h3,.next b{font-weight:700}
 @media(min-width:1021px){header .yt{font-size:15px}}
 @media(max-width:760px){.intro h2:not(#_){font-size:var(--t2);line-height:1.4}}
 .big,.big button{outline:none;-webkit-tap-highlight-color:transparent}@media(hover:hover) and (pointer:fine){.big button:focus-visible{outline:2px solid #0b6cbf;outline-offset:2px}}
+/* 칸과 칸 사이 여백. 화면 크기에 맞춰 한곳에서 정합니다. */
+.mo .pastor{padding-top:clamp(64px,7vw,100px)}.mo .pastor,.mo .word,.mo .news,.mo #album{padding-bottom:clamp(60px,6.4vw,92px)}
+.mo .word,.mo #way{padding-top:clamp(20px,2.6vw,40px)}.mo #album{padding-top:clamp(8px,1.4vw,20px)}.mo #way{padding-bottom:clamp(64px,7vw,100px)}footer{padding-top:clamp(210px,19vw,270px)}
+@media(max-width:760px){.mo .pastor{padding-top:44px}.mo .pastor,.mo .word,.mo .news,.mo #album{padding-bottom:48px}.mo .word,.mo #way{padding-top:12px}.mo #album{padding-top:4px}.mo #way{padding-bottom:84px}footer{padding-top:212px}}
+@media(max-width:760px) and (orientation:portrait){.gl .groups,.gl .worship{justify-content:center;gap:clamp(20px,4svh,40px);padding-block:0 9svh}.gl .ages,.gl .week{flex:none;margin-top:0;padding-bottom:0}.gl .ages{--r:min(19vw,12svh);gap:clamp(20px,4svh,36px) 8px}.gl .dial{width:min(50vw,25svh)}}
 /* 톡 누르는 물방울 */
 .tap{position:absolute;z-index:4;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.tap:focus-visible{outline:3px solid #0b6cbf}
 .tap span{position:absolute;right:calc(100% - 8px);top:56%;translate:0 -50%;white-space:nowrap;font:500 var(--t6)/1.4 "Pretendard Variable","Noto Sans KR",sans-serif;color:#2f6f9f;animation:hint 1s 2.2s both;transition:opacity .4s}.tap.done span{opacity:0;animation:none}
@@ -319,8 +324,7 @@ h1,h2,h3,.next b{font-weight:700}
   <p class="year">2027년 교회 표어</p>
   <h2>예수님의 계보에 <br>들어가자</h2>
   <p>낳고, 세우고, 만들자</p>
-  <small>마태복음 1장 1절</small>
-  <p class="wish">네 마음의 소원대로 허락하시고 <br>네 모든 도모를 이루시기를 원하노라<small>시편 20편 4절</small></p>
+  <p class="wish">아브라함과 다윗의 자손 <br>예수 그리스도의 계보라<small>마태복음 1장 1절</small></p>
 </section>
 <section class="scene intro"><div class="way">
   <h2>사람보다 하나님을 섬기고,<br>건물보다 사람을 세웁니다.</h2>
@@ -430,7 +434,7 @@ h1,h2,h3,.next b{font-weight:700}
   <div class="tour"><h3>둘러보기</h3><ul><li><a href="#about">교회소개</a></li><li><a href="#worship">예배안내</a></li><li><a href="#groups">공동체</a></li><li><a href="#news">교회소식</a></li><li><a href="#album">교회앨범</a></li><li><a href="#way">오시는 길</a></li></ul></div>
   <div class="go"><h3>바로가기</h3><ul><li><a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCLCPIkly8FhrPKJkDvBXnXg">유튜브</a></li><li><a target="_blank" rel="noopener" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%ED%8C%90%EA%B5%90%EB%A1%9C%20519">카카오맵</a></li></ul></div>
   <div class="end"><small>© <span id="yr">2027</span> 맑은샘교회</small><a class="up" href="#top">맨 위로<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4.5 7.5 9 3l4.5 4.5"/></svg></a></div></div></footer>
-<script src="water.js?v=2"></script>
+<script src="water.js?v=3"></script>
 <script>
 {
 // 예배 시간은 여기만 고치면 됩니다. day: 0=일 1=월 2=화 3=수 4=목 5=금 6=토
@@ -504,8 +508,11 @@ const cv=$('#water'),cs=$('#sea');
 const paint=window.Water&&Water(cv),paintSea=paint&&Water(cs);
 root.classList.add('mo');
 // 무대 위 장면의 자리(단위: 화면 높이). 메뉴를 누르면 이 자리로 갑니다.
-const END=9,JUMP={about:1.95,groups:6.1,worship:8.9};
-if(paint){root.classList.add('gl');for(const k in JUMP){document.getElementById(k).removeAttribute('id');const m=document.createElement('span');m.id=k;m.className='jump';m.style.setProperty('--s',JUMP[k]/END);stage.append(m)}}
+// 스크롤 길: [장면 번호, 그 앞 구간의 빠르기]. 글자가 없는 구간(1보다 큰 수)은 빨리 지나가고, 글을 읽는 구간(1보다 작은 수)은 오래 머뭅니다.
+const ROAD=[[.6,1],[1.35,1.6],[1.85,1],[2.35,.5],[3,1],[3.5,.5],[3.6,1],[5.15,2.2],[5.9,1],[6.35,.5],[6.45,1],[7.3,1.7],[8.5,1]];
+const END=ROAD.at(-1)[0],walk=s=>{let a=0,u=0;for(const[b,v]of ROAD){u+=Math.max(0,Math.min(s,b)-a)/v;a=b}return u},FAR=walk(END),where=u=>{let a=0;for(const[b,v]of ROAD){const d=(b-a)/v;if(u<=d)return a+u*v;u-=d;a=b}return END};
+const JUMP={about:2.05,groups:6.1,worship:8.3};
+if(paint){root.classList.add('gl');for(const k in JUMP){document.getElementById(k).removeAttribute('id');const m=document.createElement('span');m.id=k;m.className='jump';m.style.setProperty('--s',walk(JUMP[k])/FAR);stage.append(m)}stage.style.height=(FAR+1)*100+'vh'}
 const tint=document.createElement('div'),pond=document.createElement('canvas');tint.id='tint';pond.id='pond';if(paint)document.body.prepend(tint,pond);let paintPond=null,odd=0;
 const word=$('#word'),letters=$$('#word>*'),wave=$('#wave feDisplacementMap'),soft=$('#wave feGaussianBlur');
 const items=[];
@@ -526,12 +533,12 @@ const mouse={x:-1e4,y:-1e4,at:0},lean={x:0,y:0},pk=[-99,-99,-99,-99],verse=$('.v
 const sec=()=>performance.now()/1000;
 const ring=e=>{for(const c of[cv,pond,cs]){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(y<0||y>1||!r.width)continue;c.rings=[[x,y,sec()],...(c.rings||[])].slice(0,6)}};
 const rings=(c,t)=>{const o=[];for(let i=0;i<6;i++){const r=c.rings&&c.rings[i];o.push(...(r?[r[0]*c.width,(1-r[1])*c.height,Math.max(0,t-r[2])]:[0,0,99]))}return o};
-const jolt=(t,a)=>{const g=t-a;return g<0||g>3?0:Math.exp(-g*2.8)};
+const jolt=(t,a)=>{const g=t-a;return g<0||g>5?0:Math.exp(-g*1.5)};
 const tap=document.createElement('button');
 if(paint){
  tap.type='button';tap.className='tap';tap.setAttribute('aria-label','물방울을 눌러 다른 말씀 보기');tap.innerHTML='<span aria-hidden="true">톡 눌러 보세요</span>';$('.pin').append(tap);verse.setAttribute('aria-live','polite');
  const next=()=>{
-  const now=performance.now();if(now-hitMs<350)return;hitMs=now;
+  const now=performance.now();if(now-hitMs<800)return;hitMs=now;
   tap.classList.add('done');hitAt=sec();clock0=null;moved=now;wake();
   const w=WORDS[nth=(nth+1)%WORDS.length],id=nth,n=verse.childNodes;
   verse.animate([{opacity:1},{opacity:0}],{duration:180});
@@ -545,11 +552,12 @@ if(paint){
   if(!down||s>.67||Math.hypot(e.clientX-down[0],e.clientY-down[1])>14||e.target.closest('a,nav'))return;
   const r=pin.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-home.x,(e.clientY-r.top-dropY+home.r*.3)*.8)<home.r*1.6)next();
  },{passive:true});
- const boing=(i,e)=>{if(sec()-pk[i]<.5)return;pk[i]=sec();moved=performance.now();if(e)e.animate([{translate:'0 0'},{translate:'0 -14px',offset:.3},{translate:'0 3px',offset:.62},{translate:'0 0'}],{duration:620,easing:'ease-out'});wake()};
- seats.forEach((l,i)=>{const e=l.firstElementChild;l.addEventListener('pointerenter',()=>boing(i,e));l.addEventListener('pointerdown',()=>boing(i,e))});
- for(const k of['pointerenter','pointerdown'])dial.addEventListener(k,()=>{for(let i=0;i<4;i++)boing(i)});
- addEventListener('pointerdown',e=>{ring(e);moved=performance.now();wake()},{passive:true});
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=pin.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,n=performance.now();mouse.px=x;mouse.py=y;if(Math.hypot(x-mouse.x,y-mouse.y)>44&&n-mouse.at>90){mouse.x=x;mouse.y=y;mouse.at=n;ring(e)}wake()},{passive:true});
+ const boing=(i,e)=>{if(sec()-pk[i]<1.4)return;pk[i]=sec();moved=performance.now();if(e)e.animate([{translate:'0 0'},{translate:'0 -9px',offset:.35},{translate:'0 2px',offset:.7},{translate:'0 0'}],{duration:1200,easing:'ease-in-out'});wake()};
+ seats.forEach((l,i)=>{const e=l.firstElementChild;l.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse')boing(i,e)});l.addEventListener('pointerup',()=>boing(i,e))});
+ for(const k of['pointerenter','pointerup'])dial.addEventListener(k,v=>{if(k==='pointerup'||v.pointerType==='mouse')for(let i=0;i<4;i++)boing(i)});
+ // 화면을 넘기려고 손을 댄 것에는 반응하지 않고, 톡 눌렀을 때만 물결이 입니다.
+ addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>14)return;ring(e);moved=performance.now();wake()},{passive:true});
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=pin.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,n=performance.now();mouse.px=x;mouse.py=y;if(Math.hypot(x-mouse.x,y-mouse.y)>130&&n-mouse.at>750){mouse.x=x;mouse.y=y;mouse.at=n;ring(e)}wake()},{passive:true});
  document.documentElement.addEventListener('pointerleave',()=>{mouse.px=mouse.py=-1e4});
 }const fit=(c,w,h,m=1)=>{const d=Math.min(2,devicePixelRatio||1,Math.sqrt((lite?5.2e5:10e5)/(w*h)))*q*m,W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}return W/w};
 // 무대 안에서의 위치
@@ -561,7 +569,7 @@ const measure=()=>{
  const m=pw<=760,up=m?title.getBoundingClientRect().bottom-pin.getBoundingClientRect().top:0,hz=ph*(m?.505:.585),room=hz-up;
  const hr=Math.max(22,Math.min(room*(m?.27:.21),pw*.085,100));
  home={x:pw*(m?.77:.75),y:up+room*(m?.52:.50)+hr*.39,r:hr,hz,hit:hz+(ph-hz)*(m?.29:.47)};
- footTop=top(foot);footH=foot.offsetHeight;tap.style.cssText+=`;left:${home.x-hr*1.25}px;top:${home.y-hr*1.9}px;width:${hr*2.5}px;height:${hr*3.2}px`;
+ footTop=top(foot);footH=foot.offsetHeight;footPad=parseFloat(getComputedStyle(foot).paddingTop)||200;tap.style.cssText+=`;left:${home.x-hr*1.25}px;top:${home.y-hr*1.9}px;width:${hr*2.5}px;height:${hr*3.2}px`;
  for(const o of items){const late=o.e.matches('.ages li')&&innerWidth>760?o.i*vh*.08:0;o.len=vh*(o.e.matches(".photo,.map")?.5:.36);o.from=Math.min(top(o.e)-vh*.97+late,max-o.len)}
  if(paint){
   seat=seats.map(e=>{const o=spot(e),r=parseFloat(getComputedStyle(e.firstElementChild).width)/1.62;return{x:o.x,y:o.y+r,r}});
@@ -595,14 +603,14 @@ const drop=(P,t)=>{
  t0=t0||t+.35;const u=t-t0,D=.8,s=Math.max(0,u-D),calm=u>D?Math.exp(-s*2.6):0;
  const fall=u<D?-(home.y+home.r*1.6)*(1-(Math.max(0,u)/D)**2):home.r*.5*Math.exp(-s*3.6)*Math.sin(s*10);
  // 스크롤하면 크기 그대로 샘으로 떨어지고(HIT), 물이 튀고, 물결이 둥글게 퍼져 화면을 채웁니다.
- if(clock0===null)clock0=u;const jig=jolt(t,hitAt),dx=(mouse.px??-1e4)-home.x,dy=(mouse.py??-1e4)-home.y,far=Math.hypot(dx,dy)/(home.r*3.6),pull=far<1?.34*(1-far):0;lean.x+=(dx*pull-lean.x)*.09;lean.y+=(dy*pull-lean.y)*.09;
+ if(clock0===null)clock0=u;const jig=jolt(t,hitAt),dx=(mouse.px??-1e4)-home.x,dy=(mouse.py??-1e4)-home.y,far=Math.hypot(dx,dy)/(home.r*3.6),pull=far<1?.22*(1-far):0;lean.x+=(dx*pull-lean.x)*.04;lean.y+=(dy*pull-lean.y)*.04;
  const k=fit(cv,pw,ph),HIT=.27,g=cl(P/.05),f=cl((P-.03)/(HIT-.03)),B=cl((P-HIT)/.21),F=cl((P-HIT-.02)/.30);
- const y=mix(home.y+(fall+Math.sin(t*1.1)*home.r*.06+lean.y+home.r*.42*jig*Math.sin((t-hitAt)*13))*(1-g),home.hit,f*f),at=[home.x*k,(ph-home.hit)*k];
+ const y=mix(home.y+(fall+Math.sin(t*1.1)*home.r*.06+lean.y+home.r*.34*jig*Math.sin((t-hitAt)*6))*(1-g),home.hit,f*f),at=[home.x*k,(ph-home.hit)*k];
  // 가만히 있을 때는 4.6초마다 작은 물방울이 샘으로 떨어져 물결을 만듭니다.
  dropY=y;const c=u-clock0,e=c>=0?c%4.6:-1,from=home.y+home.r*.9,fy=from+(home.hit-from)*(e/.7)**2,near=1-cl(P/.04);
  const M=P>HIT?(P-HIT)*11:e>=.7?e-.7:c>4.6?e+3.9:99,E=sm((u-.5)/1.6)*(1-sm((P-.15)/.13));
  paint({P:F<1?cl(u+.35):0,H:(ph-home.hz)*k,Y:at,M,E,N:[home.x*k,(ph-fy)*k],U:e>=0&&e<.7&&near>0?home.r*.13*Math.min(1,e*8)*near*k:0,
-  0:rings(cv,t),C:[(home.x+lean.x*(1-g))*k,(ph-y)*k],O:at,S:B<1?home.r*k:0,T:t,K:sm((f-.35)/.65)*.85,W:.010+(.085*calm+.15*jig)*(1-g)+.016*f+sway,B,J:f>.4?1:0,L:2.3,
+  0:rings(cv,t),C:[(home.x+lean.x*(1-g))*k,(ph-y)*k],O:at,S:B<1?home.r*k:0,T:t,K:sm((f-.35)/.65)*.85,W:.010+(.085*calm+.09*jig)*(1-g)+.016*f+sway,B,J:f>.4?1:0,L:2.3,
   F:F>0?(F*F*.7+F*.3)*Math.hypot(pw,ph)*1.75*k:0,V:mix(2.7,1,sm(F*1.1)),Q:cl((P-HIT-.03)/.55)*1.15,G:(1-f)*(1-f),A:1.6});
 };
 // 표어를 채웠던 물이 다시 한 방울로 모이고, 네 방울로 나뉘었다가(공동체), 하나로 합쳐집니다(예배 안내).
@@ -611,7 +619,7 @@ const flock=t=>{
  const k=fit(cv,pw,ph),r0=Math.min(pw*.27,ph*.21),big=Math.hypot(pw,ph)*.82,g=sg((s-MEET)/1.08),R=big*Math.pow(r0/big,g),D=[];let jel=0,go=g*(1-g)*4;
  for(let i=0;i<4;i++){
   const a=sg((s-4.68-i*.025)/.95),b=sg((s-6.5-(3-i)*.025)/.95),q=seat[i],arc=Math.sin(Math.PI*a)+Math.sin(Math.PI*b),up=pw>760?[-.62,.66,-.66,.62][i]*arc:0;go=Math.max(go,a*(1-a)*4,b*(1-b)*4);
-  const hop=jolt(t,pk[i])*Math.sin((t-pk[i])*14);jel=Math.max(jel,jolt(t,pk[i]));
+  const hop=jolt(t,pk[i])*Math.sin((t-pk[i])*6.5);jel=Math.max(jel,jolt(t,pk[i]));
   D.push((mix(mix(pw/2,q.x,a),hub.x,b)-pw/2)/r0,(ph/2-mix(mix(ph/2,q.y,a),hub.y,b)-Math.sin(t*1.1+i*1.3)*r0*.018*(a-b))/r0+up+hop*.05*a,mix(mix(R,q.r,a),hub.r*.93,b)*(1-.2*arc)*(1+hop*.07*a)/r0);
  }
  let x0=1e9,x1=0,y0=1e9,y1=0;for(let i=0;i<12;i+=3){const x=pw/2+D[i]*r0,y=ph/2+D[i+1]*r0,r=D[i+2]*r0*2;x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)}
@@ -619,10 +627,14 @@ const flock=t=>{
   paint({box,Z:1,D,C:[pw/2*k,ph/2*k],S:r0*k,T:t,0:rings(cv,t),W:.012+.03*go+.045*jel+sway,L:.2+.38*go*go,I:1-sm((g-.45)/.5),O:[home.x*k,(ph-home.hit)*k],Q:1.15});
 };
 // 맨 아래: 마지막 한 방울이 샘에 떨어집니다.
+// 손가락 움직임과 상관없이 제 속도로 맺히고(.9초), 떨어지고(.6초), 물결이 퍼집니다. 그래서 잘리거나 끊기지 않습니다.
+let landAt=-1,footPad=200;
 const land=t=>{
- const k=fit(cs,foot.offsetWidth,footH,lite?.75:1),w=foot.offsetWidth,run=Math.min(footH,vh),a=cl((cur+vh-footTop)/run);
- const f=cl(a/.62),hit=footH-Math.min(footH*.3,190),C=[w/2*k,(hit+430*(1-f)*(1-f))*k];
- paintSea({0:rings(cs,t),C,O:[w/2*k,hit*k],S:f<1?mix(Math.min(w,600)*.15,Math.min(w,600)*.045,f*f)*(1-sm((f-.88)/.12))*k:0,T:t,K:.15,W:.02,F:1e5,Q:cl((a-.60)/.4)*1.1});
+ const k=fit(cs,foot.offsetWidth,footH,lite?.75:1),w=foot.offsetWidth,a=cl((cur+vh-footTop)/Math.min(footH,vh));
+ if(a<.05)landAt=-1;else if(landAt<0&&a>.5)landAt=t;
+ const u=landAt<0?0:t-landAt,r=Math.min(w*.085,46),hit=footH-footPad*.88,from=footH-footPad*.54,f=cl((u-.9)/.6),g=sm(u/.8);
+ if(u>0&&u<4.5)moved=performance.now();
+ paintSea({0:rings(cs,t),C:[w/2*k,mix(from,hit,f*f)*k],O:[w/2*k,hit*k],S:u>0&&f<1?r*g*mix(1,.62,f)*(1-sm((f-.86)/.14))*k:0,T:t,K:.15,W:.02+.02*f,F:1e5,Q:cl((u-1.45)/2.6)*1.1});
 };
 // 고인 물: g 는 모인 정도, r 은 페이지 끝까지 간 정도입니다.
 const pool=t=>{
@@ -632,16 +644,16 @@ const pool=t=>{
 };
 const tick=ms=>{
  const dt=ms-prev;prev=ms;
- cur+=(scrollY-cur)*(1-Math.exp(-Math.min(Math.max(dt,0),50)/115));if(Math.abs(scrollY-cur)<.4)cur=scrollY;
+ cur+=(scrollY-cur)*(1-Math.exp(-Math.min(Math.max(dt,0),50)/(pw>760?170:115)));if(Math.abs(scrollY-cur)<.4)cur=scrollY;
   // 빨리 넘길수록 방울이 살짝 더 출렁이고, 멈추면 천천히 잔잔해집니다.
   sway=(sway||0)+(Math.min(.028,Math.abs(scrollY-cur)/vh*.05)-(sway||0))*(1-Math.exp(-Math.min(Math.max(dt,0),50)/380));
- const t=ms/1000;s=cl((cur-start)/span)*END;const P=cl(s/2.5);
+ const t=ms/1000;s=where(cl((cur-start)/span)*FAR);const P=cl(s/2.5);
  if(cur!==last){dom(P);last=cur}
  const a=paint&&cur<start+span+ph,b=paintSea&&cur+vh>footTop;
  // 휴대폰은 1초에 60번까지만 그리고, 손을 떼고 읽는 동안에는 절반만 그려 열과 끊김을 줄입니다.
  if(cur!==scrollY)moved=ms;const draw=!lite||ms-drew>(ms-moved>1500?30:12);if(draw)drew=ms;
  if(a&&draw)s<MEET||!seat.length?drop(P,t):flock(t);if(b&&draw)land(t);
- const c=paint&&s>3.4&&cur+vh<footTop+footH*.9;if(c){paintPond=paintPond||Water(pond);if(paintPond&&(lite?draw&&!(odd=(odd+1)%3):a||(odd^=1)))pool(t)}
+ const c=paint&&s>3.4&&cur+vh<footTop+Math.min(footH*.98,vh*.6);if(c){paintPond=paintPond||Water(pond);if(paintPond&&(lite?draw&&!(odd=(odd+1)%3):a||(odd^=1)))pool(t)}
  const on=c?"visible":"hidden";if(paint&&pond.style.visibility!==on){pond.style.visibility=on;tint.style.visibility=s>3.4?"visible":"hidden"}
  // 느린 기기에서는 선명도를 조금 낮춰 부드러움을 지킵니다.
  if((a||b||c)&&dt>0&&dt<1000){slow+=Math.min(dt,45);if(++frames===16||frames>4&&slow>38*frames){const v=slow/frames,lo=v>38?.2:.5;if(v>19&&q>lo)q=Math.max(lo,q*Math.max(.6,Math.sqrt(16/v)));slow=frames=0}}

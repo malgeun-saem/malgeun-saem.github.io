@@ -128,9 +128,9 @@ vec3 sea(vec2 f){
   float r2=fract(uT*.11)*2.2, x2=d-r2;
   s+=.38*cos(x2*30.)*exp(-x2*x2*40.)*exp(-r2*1.3)*smoothstep(0.,.25,r2)*step(.6,uQ);
   vec2 sl=dir*s*.55+.10*vec2(sin(f.y/m*9.+uT*.9),cos(f.x/m*8.-uT*.8));
-  for(int i=0;i<6;i++) if(u0[i].z<2.6){
-    float a=u0[i].z; vec2 e=(f-u0[i].xy)/m; float n=length(e), x=n-.03-a*.30;
-    sl+=e/max(n,1e-3)*cos(x*50.)*exp(-x*x*170.)*exp(-a*1.5)*smoothstep(0.,.10,a)*.40;
+  for(int i=0;i<6;i++) if(u0[i].z<5.){
+    float a=u0[i].z; vec2 e=(f-u0[i].xy)/m; float n=length(e), x=n-.03-a*.15;
+    sl+=e/max(n,1e-3)*cos(x*40.)*exp(-x*x*120.)*exp(-a*.8)*smoothstep(0.,.5,a)*.27;
   }
   vec3 c=mix(vec3(.80,.95,.99),vec3(.54,.83,.97),smoothstep(0.,1.,v.y*.8+(v.x-.3)*.35));
   c=mix(c,vec3(.74,.95,.94),(1.-smoothstep(0.,.75,length(v-vec2(0.,0.))))*.55);
@@ -156,10 +156,10 @@ vec4 pool(vec2 f){
   s+=.20*cos(d*26.-uT*2.2)*exp(-d*3.2);
   vec2 sl=dir*s*.6+.05*vec2(sin(w.y*7.+uT*.8),cos(w.x*9.-uT*.7));
   // 만진 자리마다 퍼지는 물결. u0: x, y, 흐른 시간
-  for(int i=0;i<6;i++) if(u0[i].z<2.6){
+  for(int i=0;i<6;i++) if(u0[i].z<5.){
     float a=u0[i].z, zs=1./((uH-u0[i].y)/uH+.13);
-    vec2 e=w-vec2((u0[i].x-uY.x)/uR.y*zs,(zs-z0)*.7); float n=length(e), x=n-.04-a*.34;
-    sl+=e/max(n,1e-3)*cos(x*52.)*exp(-x*x*190.)*exp(-a*1.5)*smoothstep(0.,.10,a)*.42;
+    vec2 e=w-vec2((u0[i].x-uY.x)/uR.y*zs,(zs-z0)*.7); float n=length(e), x=n-.04-a*.17;
+    sl+=e/max(n,1e-3)*cos(x*42.)*exp(-x*x*130.)*exp(-a*.8)*smoothstep(0.,.5,a)*.29;
   }
   vec3 c=mix(vec3(.82,.95,.99),vec3(.48,.82,.94),smoothstep(.0,.75,t));
   c=mix(c,vec3(.67,.94,.88),.55*(1.-smoothstep(0.,1.1,length((f-vec2(0.,0.))/uR.y*vec2(.8,1.6)))));
