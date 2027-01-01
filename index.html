@@ -434,9 +434,9 @@ vids.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||self!==to
 {
 const PHOTOS=[
  {src:"christmas.webp",cap:"맑은샘교회 성탄절",date:"2026년 12월 25일",alt:"예배당 성탄 트리 옆에 모여 손하트를 하며 웃고 있는 맑은샘교회 성탄절 단체 사진",pos:"50% 100%"},
- {src:"album-3.jpg",cap:"추수감사절 찬양",date:"2026년 11월 15일",alt:"스카프를 두른 성도 여섯 명이 강단 앞에 서 있는 모습",pos:"50% 60%"},
- {src:"album-1.jpg",cap:"추수감사절 어린이 율동",date:"2026년 11월 15일",alt:"흰 조끼를 입은 어린이 두 명이 강단 앞에서 율동하는 모습",pos:"50% 30%"},
- {src:"retreat.webp",cap:"맑은샘교회 여름 수련회",date:"2026년 8월 16일",alt:"통나무집 앞에 모여 손을 내밀며 웃고 있는 맑은샘교회 여름 수련회 단체 사진",pos:"50% 82%"}];
+ {src:"album-3.jpg",cap:"추수감사절 찬양",date:"2026년 11월 15일",alt:"스카프를 두른 성도 여섯 명이 강단 앞에 서 있는 모습",pos:"50% 0%"},
+ {src:"album-1.jpg",cap:"추수감사절 유초등부 율동",date:"2026년 11월 15일",alt:"흰 조끼를 입은 어린이 두 명이 강단 앞에서 율동하는 모습",pos:"50% 30%"},
+ {src:"retreat.webp",cap:"맑은샘교회 야유회",date:"2026년 8월 16일 ~ 17일",alt:"통나무집 앞에 모여 손을 내밀며 웃고 있는 맑은샘교회 야유회 단체 사진",pos:"50% 82%"}];
 const g=id=>document.getElementById(id),show=g("show"),turn=g("turn"),fig=show.closest("figure"),N=PHOTOS.length;
 show.append(...PHOTOS.map((p,i)=>{const m=new Image();m.decoding="async";if(i)m.loading="lazy";m.alt=p.alt||p.cap;m.style.objectPosition=p.pos||"50% 50%";m.src=p.src;return m}));
 const go=i=>show.scrollTo({left:i*show.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
