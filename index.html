@@ -487,7 +487,7 @@ fig.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){held=t
 // 교회소식은 여기만 고치면 됩니다. 한 줄이 소식 하나이고, to 날짜가 지나면 저절로 사라집니다.
 // 하루짜리 소식은 from 과 to 를 같은 날짜로 적습니다. 남은 소식이 없으면 메뉴까지 함께 숨겨집니다.
 const NEWS=[
- {from:'2027-01-04',to:'2027-01-08',title:'특별 새벽기도회',text:'시간은 정해지는 대로 알려드리겠습니다.'},
+ {from:'2027-01-04',to:'2027-01-08',title:'특별 새벽기도회',text:''},
  {from:'2027-01-08',to:'2027-01-30',title:'아프리카 가나 단기선교',text:'박규민 청년이 단기선교를 갑니다. 은혜 중에 사역하도록 기도해 주세요.'},
 ];
 const day=(s,e)=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+(e?1:0))};
