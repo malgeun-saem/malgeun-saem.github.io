@@ -297,7 +297,7 @@ h1,h2,h3,.next b{font-weight:700}
 @media(min-width:600px){.pastor .way{grid-template:"face name" auto "face bio" auto/minmax(0,34%) minmax(0,1fr);align-content:center;align-items:end}.pastor .face{width:100%;align-self:center}.pastor h2{margin:0;padding:0 0 clamp(14px,1.6vw,24px)}.pastor .bio{align-self:start;margin:0;border-top:2px solid var(--ink)}}
 /* 바닥: 왼쪽은 교회 이름과 주소, 바로가기. 오른쪽은 예배 시간. 메뉴는 화면 위에 늘 있어서 넣지 않습니다. */
 .ft .tour{display:none}
-@media(min-width:761px){footer>.ft{grid-template:"who hrs" auto "go hrs" 1fr "end end" auto/minmax(0,1fr) minmax(300px,400px);gap:0 clamp(32px,6vw,96px)}.ft .who{grid-area:who}.ft .hrs{display:block;grid-area:hrs}.ft .go{grid-area:go;margin-top:18px}.ft .go h3{display:none}.ft .go ul{display:flex;gap:26px;margin:0}.ft .go li a{font-weight:700;color:#0a2a5e}.ft .end{grid-area:end;margin-top:36px}}
+@media(min-width:761px){footer>.ft{grid-template:"who hrs" auto "go hrs" 1fr "end end" auto/minmax(0,1fr) minmax(260px,300px);gap:0 clamp(32px,6vw,96px)}.ft .who{grid-area:who}.ft .hrs{display:block;grid-area:hrs}.ft .go{grid-area:go;margin-top:18px}.ft .go h3{display:none}.ft .go ul{display:flex;gap:26px;margin:0}.ft .go li a{font-weight:700;color:#0a2a5e}.ft .end{grid-area:end;margin-top:36px}}
 /* 세로로 길고 넓은 창(태블릿, 반쪽 창): 이름을 키우고 물방울과 인사말을 가까이 모읍니다. */
 @media(min-width:500px) and (min-height:760px) and (max-aspect-ratio:20/23){.gl .hero{padding-top:clamp(60px,9vh,120px);padding-bottom:calc(96px + 13vh)}.gl .hero #art{width:min(66vw,560px);margin:12px 0 22px}.gl .hero .verse:not(#_){font-size:22px}.gl .hero .verse small:not(#_){font-size:17px}.gl .hero .den:not(#_){font-size:18px}.gl .hero h1{font-size:28px}}
 @media(min-width:761px) and (min-height:760px) and (max-aspect-ratio:20/23){.gl .hero{padding-top:calc(70px + 7vh);padding-bottom:13vh}}
@@ -444,7 +444,7 @@ const W=[
  {name:'주일예배',day:0,h:10,m:50},
  {name:'수요예배',day:3,h:19,m:50},
  {name:'금요예배',day:5,h:20,m:50},
- {name:'새벽기도',h:7,m:0}];
+ {name:'새벽기도',days:'월~금',h:7,m:0}];
 // 특별 예배: 날짜가 지나면 화면에서 저절로 사라집니다. 월은 0부터 셉니다(11 = 12월).
 const S=[{name:'신년예배',d:new Date(2026,11,31,22,0),h:22,m:0,note:'가족이 함께 새해를 맞는 예배'}];
 const D='일월화수목금토',now=new Date();
@@ -452,11 +452,11 @@ const t=w=>(w.h<12?'오전 ':'오후 ')+(w.h%12||12)+'시'+(w.m?' '+w.m+'분':''
 const md=d=>`${d.getMonth()+1}월 ${d.getDate()}일(${D[d.getDay()]})`;
 const soon=S.filter(s=>s.d>now);
 const n=[...soon.map(w=>({w,d:w.d})),...W.filter(w=>w.day!==undefined&&!w.kids).map(w=>{const d=new Date(now);d.setDate(d.getDate()+(w.day-d.getDay()+7)%7);d.setHours(w.h,w.m,0,0);if(d<=now)d.setDate(d.getDate()+7);return{w,d}})].sort((a,b)=>a.d-b.d)[0];
-const day=w=>w.day===0?"주일":w.day?D[w.day]+"요일":"",clock=w=>(w.h<12?"오전 ":"오후 ")+(w.h%12||12)+":"+String(w.m).padStart(2,"0");
+const day=w=>w.days?w.days:w.day===0?"주일":w.day?D[w.day]+"요일":"",clock=w=>(w.h<12?"오전 ":"오후 ")+(w.h%12||12)+":"+String(w.m).padStart(2,"0");
 document.getElementById("times").innerHTML=[...soon,...W].map(w=>`<li class="${w===n.w?"now":""}"><b>${w===n.w?`<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .8C7.700 4.300 11 7 11 10.400A5 5 0 0 1 1 10.400C1 7 4.300 4.300 6 .8Z"/></svg>`:""}${w.name}${w.note?`<small>${w.note}</small>`:""}</b><strong><i>${w.d?md(w.d):day(w)}</i>${clock(w)}</strong></li>`).join("");
 // 물방울 안: 가장 가까운 예배를 오늘, 내일, 요일로 알려 줍니다.
 {const a=new Date(now),b=new Date(n.d);a.setHours(0,0,0,0);b.setHours(0,0,0,0);const k=Math.round((b-a)/864e5),x=document.getElementById("next");x.innerHTML=`<em>${k===0?"오늘":k===1?"내일":n.w.d?md(n.w.d):day(n.w)}</em><em>${clock(n.w)}</em>`;if(n.w.d)x.previousElementSibling.textContent=n.w.name}
-document.getElementById("hrs").innerHTML=W.map(w=>`<li><span>${w.name}</span><b>${w.day===undefined?"":D[w.day]} ${(w.h<12?"오전 ":"오후 ")+(w.h%12||12)+":"+String(w.m).padStart(2,"0")}</b></li>`).join("");document.getElementById("yr").textContent=now.getFullYear();
+document.getElementById("hrs").innerHTML=W.map(w=>`<li><span>${w.name}</span><b>${w.days||D[w.day]} ${(w.h<12?"오전 ":"오후 ")+(w.h%12||12)+":"+String(w.m).padStart(2,"0")}</b></li>`).join("");document.getElementById("yr").textContent=now.getFullYear();
 // 설교 영상: 새 영상은 여기만 바꾸면 됩니다. id 는 유튜브 주소의 v= 뒤 글자입니다.
 const V=[{id:"27rlhlKgguk",img:"sermon-27rlhlKgguk.jpg",name:"2027년, 낳고 낳아 가문을 세우라",when:"2026년 12월 31일 신년예배"},{id:"CFk46Gjv7YA",img:"sermon-1227.jpg",name:"쉬지 않으시는 하나님",when:"2026년 12월 27일 주일예배"}];
 const vids=document.getElementById("vids");vids.innerHTML=V.map(v=>`<div class="vid"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}" data-id="${v.id}" aria-label="${v.name} 영상 보기"><img src="${v.img}" width="1280" height="720" loading="lazy" decoding="async" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg></i></a><p><b>${v.name}</b>${v.when}</p></div>`).join("");
