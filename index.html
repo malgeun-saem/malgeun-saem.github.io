@@ -306,6 +306,8 @@ h1,h2,h3,.next b{font-weight:700}
 footer.wait .ft>*{opacity:0;translate:0 22px;filter:blur(5px);transition:none}
 /* 설교 말씀: 제목과 유튜브 버튼이 한 줄, 아래는 자동으로 바뀌는 최근 설교 영상 두 편 */
 .word .way{display:flex;align-items:center;justify-content:space-between;gap:16px}.word h2,.word .way .btns{margin:0}.vids{margin-top:clamp(18px,2.4vw,34px)}
+/* 약도 글씨: 작은 화면에서도 '탑' 같은 글자가 또렷하도록 키우고, 글자를 덮던 테두리를 없앱니다. */
+.map text{stroke:none;letter-spacing:.02em;font-size:19px}.map .s{font-size:16.5px;font-weight:500}.map .min{font-size:19px}
 /* 톡 누르는 물방울 */
 .tap{position:absolute;z-index:4;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.tap:focus-visible{outline:3px solid #0b6cbf}
 .tap span{position:absolute;right:calc(100% - 8px);top:56%;translate:0 -50%;white-space:nowrap;font:500 var(--t6)/1.4 "Pretendard Variable","Noto Sans KR",sans-serif;color:#2f6f9f;animation:hint 1s 2.2s both;transition:opacity .4s}.tap.done span{opacity:0;animation:none}
